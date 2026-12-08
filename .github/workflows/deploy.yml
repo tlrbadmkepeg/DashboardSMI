@@ -36,7 +36,6 @@ jobs:
           test -f data/data.js
           test -f assets/smi.css && test -f assets/icons.js
           test -f dokumen/sk-tim-smi-bpsdmp-36.1-2026.pdf
-          test -f fonts/GreatVibes-Regular.ttf
           test -d kanal && test -d pelatihan
           echo "Berkas lengkap."
 

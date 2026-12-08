@@ -16,7 +16,6 @@ Dashboard Sistem Manajemen Integrasi BPSDMP dalam bentuk **situs statis**. Tidak
 | `kanal/` | Gambar profil kanal konsultasi dan pelaporan (SANDRA, UPG, Lapor Gratifikasi, WBS, SP4N-LAPOR!) |
 | `pelatihan/` | Gambar sampul lima pelatihan e-learning |
 | `tools/tailwind/` | Konfigurasi untuk menyusun ulang `assets/smi.css` bila kelas tampilan di `app.js` berubah |
-| `fonts/` | Huruf tanda tangan Great Vibes (lisensi OFL terlampir) |
 | `lampiran/` | Gambar setiap halaman Lampiran 1–14 dan PDF per lampiran, dirender dari PDF resmi Panduan SMI BPSDMP dengan watermark merah “DOKUMEN TERKENDALI” |
 | `.github/workflows/deploy.yml` | Publikasi otomatis ke GitHub Pages |
 | `.nojekyll` | Mencegah GitHub memproses ulang berkas |
