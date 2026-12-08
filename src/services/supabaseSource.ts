@@ -82,7 +82,7 @@ export const supabaseSource: DataSource = {
     }
     // Lapisan pengaman tambahan: hanya laporan terverifikasi, tanpa teks internal.
     const realisasi = r.map(mapRealisasi)
-      .filter((x) => x.status === "terverifikasi" || x.status === "dokumen" || x.statusRaw === "")
+      .filter((x) => x.status === "terverifikasi" || x.statusRaw === "")
       .map((x) => ({ ...x, status: "terverifikasi" as const, kendala: "", analisis: "", tindakLanjut: "", catatanVerifikator: "", batasWaktu: null }));
     return {
       units: u.map(mapUnit),

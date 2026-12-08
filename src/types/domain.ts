@@ -1,11 +1,9 @@
 import type { Role } from "@/config/roles";
 
-/** "dokumen" = nilai dari dokumen pencapaian resmi (PM.SMI.L3-01), belum melalui verifikasi sistem. */
-export type StatusLaporan = "draft" | "diajukan" | "perlu_perbaikan" | "terverifikasi" | "dokumen" | "lainnya";
+export type StatusLaporan = "draft" | "diajukan" | "perlu_perbaikan" | "terverifikasi" | "lainnya";
 
 /** Status ketercapaian sebuah nilai terhadap target. */
-/** "tidakdiukur" = sumber mencatat N/A (tidak ada pengukuran) untuk seluruh bulan; berbeda dari belum dilaporkan. */
-export type StatusCapaian = "memenuhi" | "mendekati" | "dibawah" | "nodata" | "na" | "tidakdiukur";
+export type StatusCapaian = "memenuhi" | "mendekati" | "dibawah" | "nodata" | "na";
 
 export type JenisIndikator = "persentase" | "indeks" | "nilai";
 export type ArahTarget = "naik" | "turun";
@@ -98,18 +96,8 @@ export interface Dataset {
   /** false bila view publikasi capaian belum tersedia atau tidak dapat dibaca. */
   publikasiAktif: boolean;
   pesanPublikasi?: string;
-  /** true bila capaian bersumber dari dokumen PM.SMI.L3-01 (belum melalui verifikasi sistem). */
+  /** true bila berisi DATA SIMULASI pratinjau (bukan data operasional). */
   simulasi?: boolean;
-  /** Nilai mentah dokumen per pasangan `${sasaranId}|${unitId}` (12 bulan; "NA" / null dipertahankan). */
-  nilaiDokumen?: Record<string, (number | "NA" | null)[]>;
-  /** Nilai gabungan Badan pada dokumen (baris "BPSDMP"), per sasaranId. */
-  agregatDokumen?: Record<string, (number | "NA" | null)[]>;
-  /** Tautan bukti dukung dokumen per `${sasaranId}|${unitId}` (khusus petugas). */
-  buktiTautan?: Record<string, string>;
-  /** Isi asli tabel kontribusi_unit sebelum digabung dengan dokumen. */
-  kontribusiDb?: Kontribusi[];
-  /** Pemetaan unit × sasaran menurut dokumen PM.SMI.L3-01. */
-  kontribusiDokumen?: Kontribusi[];
 }
 
 export interface Filters {
