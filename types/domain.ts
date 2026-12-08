@@ -106,6 +106,8 @@ export interface Dataset {
   agregatDokumen?: Record<string, (number | "NA" | null)[]>;
   /** Tautan bukti dukung dokumen per `${sasaranId}|${unitId}` (khusus petugas). */
   buktiTautan?: Record<string, string>;
+  /** Terisi bila basis data tidak dapat dibaca dan portal memakai konten dokumen resmi yang dibundel. */
+  sumberStatis?: string;
   /** Isi asli tabel kontribusi_unit sebelum digabung dengan dokumen. */
   kontribusiDb?: Kontribusi[];
   /** Pemetaan unit × sasaran menurut dokumen PM.SMI.L3-01. */
