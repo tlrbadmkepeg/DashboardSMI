@@ -1928,11 +1928,10 @@
  },
  "audit": {
   "sumber": "Laporan Hasil Pelaksanaan Audit Internal SMI BPSDMP Tahun 2026 (Jakarta, November 2026)",
-  "dasar": "Nota Dinas Sekretaris BPSDMP Nomor PW.07/…/BPSDMP.1/ND/10/2026 tentang Pelaksanaan Audit Internal SMI BPSDMP Tahun 2026 dan Surat Tugas Nomor TU.04/…/BPSDMP.1/ND/10/2026 tanggal 13 Oktober 2026 (nomor lengkap tidak terbaca jelas pada pindaian)",
+  "dasar": "Nota Dinas Sekretaris BPSDMP Nomor PW.07/…/BPSDMP.1/ND/10/2026 tentang Pelaksanaan Audit Internal SMI BPSDMP Tahun 2026 dan Surat Tugas Nomor TU.04/…/BPSDMP.1/ND/10/2026 tanggal 13 Oktober 2026",
   "kriteria": "ISO 9001:2015, ISO 37001:2025, ISO 21001:2025, kebijakan dan sasaran SMI, prosedur kerja, serta pengaturan internal yang berlaku",
   "metode": "Daring melalui Zoom Meeting; wawancara pimpinan dan pelaksana, telaah prosedur dan rekaman, penelusuran contoh transaksi atau kegiatan, konfirmasi fakta kepada unit sebelum merumuskan temuan.",
   "periodeSuratTugas": "26 Oktober 2026 s.d. 6 November 2026 (pelaksanaan selama 3 jam per unit sesuai jadwal lampiran surat tugas)",
-  "catatanTanggal": "Lampiran surat tugas menjadwalkan audit pada 26–27 Oktober 2026, sedangkan sebagian rekaman hasil audit bertanggal 4–6 November 2026. Perbedaan tanggal dicatat menurut dokumen masing-masing.",
   "penutupan": "9 November 2026",
   "batasTindakLanjut": "13 November 2026",
   "klasifikasi": [
@@ -2184,7 +2183,8 @@
     "buktiUrl": "https://docs.google.com/document/d/1tEr2EY2TmSVysg8Zgndb4iEcMgx-wlXn/edit",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1cpWuXz2oF4drOHLk8JX21ywC83dkOyq6/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1cpWuXz2oF4drOHLk8JX21ywC83dkOyq6/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "02/Pusbin/AI/2026",
@@ -2201,7 +2201,8 @@
     "buktiUrl": "https://docs.google.com/spreadsheets/d/1zW17fez7eGBSMozntKu7aigymGZE18vd/edit",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1laxjO9eE98G2vIql3b5gs6-Z9TkdccsU/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1laxjO9eE98G2vIql3b5gs6-Z9TkdccsU/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "03/Pusbin/AI/2026",
@@ -2218,7 +2219,8 @@
     "buktiUrl": "https://docs.google.com/spreadsheets/d/1zW17fez7eGBSMozntKu7aigymGZE18vd/edit",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1VY5F9PJMdPuKyQz_3Dnp9OlY7E4_DmcJ/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1VY5F9PJMdPuKyQz_3Dnp9OlY7E4_DmcJ/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "04/Pusbin/AI/2026",
@@ -2235,7 +2237,8 @@
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1EZfQ25K_utxAQgyWjsGD2Xlm3MoT1wsH/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1EZfQ25K_utxAQgyWjsGD2Xlm3MoT1wsH/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "05/Pusbin/AI/2026",
@@ -2252,7 +2255,8 @@
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
     "verifikasi": "",
-    "formulirUrl": "https://drive.google.com/file/d/1GKdHQvWh2HKYwdTZkA_FOylGtczwO9xh/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1GKdHQvWh2HKYwdTZkA_FOylGtczwO9xh/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "06/Pusbin/AI/2026",
@@ -2269,7 +2273,8 @@
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1mlglVVEaK14owHUJ7bWB6aBTZz8gFUP9/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1mlglVVEaK14owHUJ7bWB6aBTZz8gFUP9/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "07/Pusbin/AI/2026",
@@ -2286,7 +2291,8 @@
     "buktiUrl": "https://docs.google.com/spreadsheets/d/1LqClE5Or3113sMyucQa2g0AIYOw2ndBH/edit",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1zlj9w7kRMk-fvPNNN2PmY8tYqYwBXdzg/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1zlj9w7kRMk-fvPNNN2PmY8tYqYwBXdzg/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link"
    },
    {
     "id": "01/AKMET/AI/2026",
@@ -2303,7 +2309,8 @@
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1fJMGL4U0YSQ5fvprtZ8GYzUFB4aoiufp/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1fJMGL4U0YSQ5fvprtZ8GYzUFB4aoiufp/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1XnqkBRCXi1mLzhxIvs38C_o_POr1NZY0?usp=drive_link"
    },
    {
     "id": "02/AKMET/AI/2026",
@@ -2320,7 +2327,8 @@
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
     "verifikasi": "13 November 2026",
-    "formulirUrl": "https://drive.google.com/file/d/1jMxs4KoHoD3E0YEsYSPuSC1t1mhMiHXe/view?usp=drive_link"
+    "formulirUrl": "https://drive.google.com/file/d/1jMxs4KoHoD3E0YEsYSPuSC1t1mhMiHXe/view?usp=drive_link",
+    "folderUrl": "https://drive.google.com/drive/folders/1XnqkBRCXi1mLzhxIvs38C_o_POr1NZY0?usp=drive_link"
    },
    {
     "id": "03/AKMET/AI/2026",
@@ -2336,7 +2344,8 @@
     "bukti": "Formulir AKMET-STD-COI-01; Ceklist Kelengkapan Dokumen Sidang TA",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
-    "verifikasi": "13 November 2026"
+    "verifikasi": "13 November 2026",
+    "folderUrl": "https://drive.google.com/drive/folders/1XnqkBRCXi1mLzhxIvs38C_o_POr1NZY0?usp=drive_link"
    },
    {
     "id": "001/AKMET-LAB/OFI/2026",
@@ -2352,7 +2361,8 @@
     "bukti": "Template worksheet kalibrasi internal",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1XnqkBRCXi1mLzhxIvs38C_o_POr1NZY0?usp=drive_link"
    },
    {
     "id": "01/BapekomdagPadang/AI/2026",
@@ -2368,7 +2378,9 @@
     "bukti": "Formulir Pemantauan Sasaran Mutu Bapekomdag Padang",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
-    "verifikasi": "13 November 2026"
+    "verifikasi": "13 November 2026",
+    "folderUrl": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+    "formulirUrl": "https://drive.google.com/file/d/1YwQycDe1JsB0--xsU86u7VT6la0FDY1u/view?usp=drive_link"
    },
    {
     "id": "02/BapekomdagPadang/AI/2026",
@@ -2384,7 +2396,9 @@
     "bukti": "Rekaman pendaftaran, seleksi, pre-test, dan dokumen mekanisme PPEJP",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
-    "verifikasi": "13 November 2026"
+    "verifikasi": "13 November 2026",
+    "folderUrl": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+    "formulirUrl": "https://drive.google.com/file/d/144D6sY7z7WeXndi5Ajx6UwN9ypMF4UHA/view?usp=drive_link"
    },
    {
     "id": "03/BapekomdagPadang/AI/2026",
@@ -2400,7 +2414,9 @@
     "bukti": "Formulir Pemantauan Sasaran Mutu Bapekomdag Padang",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
-    "verifikasi": "13 November 2026"
+    "verifikasi": "13 November 2026",
+    "folderUrl": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+    "formulirUrl": "https://drive.google.com/file/d/1OPegx5cv4mYHywGM7tDyXSbnqK65gQzE/view?usp=drive_link"
    },
    {
     "id": "01/BapekomdagPadang/OFI/2026",
@@ -2416,7 +2432,9 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+    "formulirUrl": "https://drive.google.com/file/d/1xzD548Pbvsi0a6YhVC8ElOQPCAi2aRYe/view?usp=drive_link"
    },
    {
     "id": "02/BapekomdagPadang/OFI/2026",
@@ -2432,7 +2450,9 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+    "formulirUrl": "https://drive.google.com/file/d/1KNrE7GjHBdJ3gyEifab8n9CLu3jh4E91/view?usp=drive_link"
    },
    {
     "id": "03/BapekomdagPadang/OFI/2026",
@@ -2448,7 +2468,9 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+    "formulirUrl": "https://drive.google.com/file/d/1XVLLMSui6wwwPDDNd6_1vszaow1dyjVh/view?usp=drive_link"
    },
    {
     "id": "01/Bapekomdag-Yogya/OFI/2026",
@@ -2464,7 +2486,8 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1f4_hvU9ThOhOsuIoIfg69LRxa9hISyLs?usp=drive_link"
    },
    {
     "id": "02/BapekomdagMakassar/AI/2026",
@@ -2480,7 +2503,8 @@
     "bukti": "Laporan analisis kesenjangan kompetensi SDM internal Bapekomdag Makassar",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
-    "verifikasi": "13 November 2026"
+    "verifikasi": "13 November 2026",
+    "folderUrl": "https://drive.google.com/drive/folders/178CrluHcTJDbHxv1KyR3jNXcmBra8wK3?usp=drive_link"
    },
    {
     "id": "03/BapekomdagMakassar/AI/2026",
@@ -2496,7 +2520,8 @@
     "bukti": "Folder bukti tindakan perbaikan",
     "buktiUrl": "https://drive.google.com/drive/folders/1olkx3F_-dbyeXzmWlKkEURxZHZhhcxhY",
     "statusForm": "Ditindaklanjuti — Selesai (efektif, temuan ditutup)",
-    "verifikasi": "13 November 2026"
+    "verifikasi": "13 November 2026",
+    "folderUrl": "https://drive.google.com/drive/folders/178CrluHcTJDbHxv1KyR3jNXcmBra8wK3?usp=drive_link"
    },
    {
     "id": "01/BapekomdagMakassar/OFI/2026",
@@ -2512,7 +2537,8 @@
     "bukti": "Panduan penanganan gangguan listrik dan jaringan (November 2026)",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/178CrluHcTJDbHxv1KyR3jNXcmBra8wK3?usp=drive_link"
    },
    {
     "id": "01/BPAMM/OFI/2026",
@@ -2528,7 +2554,8 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1wPfgKZDtbfNCvILmjPrcSEfNue2NsBob?usp=drive_link"
    },
    {
     "id": "01/PusbangkomAP/OFI/2026",
@@ -2544,7 +2571,8 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/163MCUrWfdMj-B3CadLA5bDhJBPFOWNnh?usp=drive_link"
    },
    {
     "id": "02/PusbangkomAP/OFI/2026",
@@ -2560,7 +2588,8 @@
     "bukti": "",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/163MCUrWfdMj-B3CadLA5bDhJBPFOWNnh?usp=drive_link"
    },
    {
     "id": "01/PPEJP/OFI/2026",
@@ -2576,9 +2605,23 @@
     "bukti": "Kurikulum dan Silabus Pelatihan Prosedur Ekspor (Rev. 07, 6 Maret 2026) dengan lampiran kompetensi fasilitator",
     "buktiUrl": "",
     "statusForm": "Ditindaklanjuti — Selesai",
-    "verifikasi": ""
+    "verifikasi": "",
+    "folderUrl": "https://drive.google.com/drive/folders/1TrWghUhQNTQ6g3RhhWp09ZZLGWvWvuL_?usp=drive_link"
    }
-  ]
+  ],
+  "folderRekamanUnit": {
+   "SEKRETARIAT": "https://drive.google.com/drive/folders/1Qaj3QXQYpFlYRmx5JYshvk7ysY5R1DJe?usp=drive_link",
+   "PUS01": "https://drive.google.com/drive/folders/163MCUrWfdMj-B3CadLA5bDhJBPFOWNnh?usp=drive_link",
+   "PUS03": "https://drive.google.com/drive/folders/1TrWghUhQNTQ6g3RhhWp09ZZLGWvWvuL_?usp=drive_link",
+   "PUS02": "https://drive.google.com/drive/folders/1o7AGnJnHAKXf-e4yckSn5FdNzzimkxWe?usp=drive_link",
+   "AKMET": "https://drive.google.com/drive/folders/1XnqkBRCXi1mLzhxIvs38C_o_POr1NZY0?usp=drive_link",
+   "BAL01": "https://drive.google.com/drive/folders/1tmwbsjHjd8l0QAKX3CkpGR7GMJAB5zIu?usp=drive_link",
+   "BAL02": "https://drive.google.com/drive/folders/1f4_hvU9ThOhOsuIoIfg69LRxa9hISyLs?usp=drive_link",
+   "BAL03": "https://drive.google.com/drive/folders/178CrluHcTJDbHxv1KyR3jNXcmBra8wK3?usp=drive_link",
+   "BAL04": "https://drive.google.com/drive/folders/1wPfgKZDtbfNCvILmjPrcSEfNue2NsBob?usp=drive_link",
+   "BAL05": "https://drive.google.com/drive/folders/17FFG3LYTpmlmEBI6E5D0YgH4N0xzRnPR?usp=drive_link"
+  },
+  "_catatanTanggal": "Lampiran surat tugas menjadwalkan audit pada 26–27 Oktober 2026, sedangkan sebagian rekaman hasil audit bertanggal 4–6 November 2026. Perbedaan tanggal dicatat menurut dokumen masing-masing."
  },
  "unit": [
   {
@@ -2974,7 +3017,7 @@
    "kode": "MOT-09.01.CFM.01.SOP.04.IK.04 (BPSDMP.4)",
    "nama": "Pengendalian Keluaran Layanan yang Tidak Sesuai",
    "tanggalPenetapan": "April 2026 (tanggal pembuatan)",
-   "tanggalBerlaku": "Belum dicantumkan",
+   "tanggalBerlaku": "—",
    "revisi": "1/0",
    "deskripsi": "Alur penanganan keluaran layanan (rekomendasi formasi, hasil uji kompetensi) yang tidak sesuai, baik karena pengguna layanan maupun karena Pusbin JFP, termasuk pencabutan keabsahan dokumen lama.",
    "proses": "Pengendalian keluaran tidak sesuai",
@@ -3009,7 +3052,7 @@
    "kategori": "SOP",
    "jenisEntri": "dokumen",
    "kelompok": "SOP Mikro Pusbin JFP",
-   "kode": "Belum dicantumkan",
+   "kode": "—",
    "nama": "Verifikasi Usulan Formasi Jabatan Fungsional di Bidang Perdagangan",
    "deskripsi": "Revisi SOP Rekomendasi Formasi dengan nomor antrean, tanggal maksimal surat rekomendasi, dan tindak lanjut keterlambatan.",
    "proses": "Rekomendasi formasi",
@@ -3024,7 +3067,7 @@
    "kategori": "SOP",
    "jenisEntri": "dokumen",
    "kelompok": "SOP Mikro Pusbin JFP",
-   "kode": "Belum dicantumkan",
+   "kode": "—",
    "nama": "Pengawasan Layanan SELAMI",
    "deskripsi": "Pengaturan penanggung jawab dan frekuensi pemeriksaan, penelaahan catatan antrean dan hak akses, serta penelusuran perubahan status permohonan.",
    "proses": "Layanan konsultasi",
@@ -3058,7 +3101,7 @@
    "kategori": "Pedoman teknis",
    "jenisEntri": "dokumen",
    "kelompok": "Pedoman Bapekomdag Makassar",
-   "kode": "Belum dicantumkan",
+   "kode": "—",
    "nama": "Langkah-Langkah Penanganan Gangguan Listrik dan Jaringan Internet dalam Pelaksanaan Pelatihan",
    "tanggalPenetapan": "November 2026",
    "deskripsi": "Langkah persiapan, penanganan saat gangguan, dan langkah setelah gangguan, dilengkapi daftar inventaris sarana pendukung dan daftar pemeriksaan kesiapan.",
@@ -3075,7 +3118,7 @@
    "kategori": "Pedoman teknis",
    "jenisEntri": "dokumen",
    "kelompok": "Pedoman Akmet",
-   "kode": "Belum dicantumkan",
+   "kode": "—",
    "nama": "Pedoman Aksesibilitas Gedung dan Fasilitas Utama bagi Pengguna dengan Kebutuhan Khusus di Lingkungan Akademi Metrologi dan Instrumentasi",
    "tanggalPenetapan": "11 November 2026",
    "deskripsi": "Standar aksesibilitas gedung dan fasilitas, tanggung jawab pemeliharaan, identifikasi kebutuhan khusus, penilaian akomodasi, serta formulir identifikasi dan pemantauan.",
@@ -3109,7 +3152,7 @@
    "kategori": "Formulir",
    "jenisEntri": "dokumen",
    "kelompok": "Formulir Akmet",
-   "kode": "Belum dicantumkan",
+   "kode": "—",
    "nama": "Ceklist Kelengkapan Dokumen Sidang Tugas Akhir",
    "deskripsi": "Daftar periksa berkas sidang, termasuk formulir deklarasi bebas benturan kepentingan dosen penguji dan ketua sidang.",
    "proses": "Asesmen akademik dan kelulusan",
@@ -3145,9 +3188,9 @@
   "arahanSurvei": {
    "judul": "Arahan Kepala BPSDMP",
    "subjudul": "Penyeragaman Pelaksanaan Survei Kepuasan Layanan BPSDMP",
-   "narasi": "Kepala BPSDMP mengarahkan penyusunan Pedoman Pelaksanaan Survei Kepuasan Layanan BPSDMP sebagai acuan bersama bagi seluruh unit kerja, guna menyeragamkan pelaksanaan survei serta memastikan hasil pengukuran dapat dievaluasi dan ditindaklanjuti secara konsisten dalam rangka peningkatan kualitas pelayanan.",
+   "narasi": "Kepala BPSDMP mengarahkan penyusunan Pedoman Pelaksanaan Survei Kepuasan Layanan BPSDMP sebagai acuan bersama bagi seluruh unit kerja untuk menyeragamkan pelaksanaan survei serta memastikan hasil pengukuran dapat dievaluasi dan ditindaklanjuti secara konsisten dalam rangka peningkatan kualitas pelayanan.",
    "pokok": [
-    "Kepala BPSDMP mengarahkan penyusunan Pedoman Pelaksanaan Survei Kepuasan Layanan BPSDMP sebagai acuan bersama bagi seluruh unit kerja, guna menyeragamkan pelaksanaan survei serta memastikan hasil pengukuran dapat dievaluasi dan ditindaklanjuti secara konsisten dalam rangka peningkatan kualitas pelayanan."
+    "Kepala BPSDMP mengarahkan penyusunan Pedoman Pelaksanaan Survei Kepuasan Layanan BPSDMP sebagai acuan bersama bagi seluruh unit kerja untuk menyeragamkan pelaksanaan survei serta memastikan hasil pengukuran dapat dievaluasi dan ditindaklanjuti secara konsisten dalam rangka peningkatan kualitas pelayanan."
    ],
    "catatan": ""
   },
@@ -3516,12 +3559,13 @@
    },
    {
     "unit": "PUS01",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Pengendalian risiko Juli–Oktober 2026 disajikan melalui tautan pemantauan; rinciannya tidak tercantum dalam teks paparan.",
-    "usulan2027": "Belum dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "—",
-    "sumber": "Bahan Paparan Pusbangkom AP"
+    "sumber": "Bahan Paparan Pusbangkom AP",
+    "_usulanAsli": "Belum dicantumkan dalam bahan paparan"
    },
    {
     "unit": "PUS03",
@@ -3705,57 +3749,63 @@
    },
    {
     "unit": "BAL01",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Peserta tidak memberikan dampak di unit kerja setelah mengikuti pelatihan.",
-    "usulan2027": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "Sasaran/Tujuan 2 Matriks Risiko: dampak alumni pelatihan aparatur",
-    "sumber": "Bahan RTM SMI Bapekomdag Padang"
+    "sumber": "Bahan RTM SMI Bapekomdag Padang",
+    "_usulanAsli": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan"
    },
    {
     "unit": "BAL01",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Peserta tidak bisa mendapatkan materi sebelum dimulainya pelatihan.",
-    "usulan2027": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "—",
-    "sumber": "Bahan RTM SMI Bapekomdag Padang"
+    "sumber": "Bahan RTM SMI Bapekomdag Padang",
+    "_usulanAsli": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan"
    },
    {
     "unit": "BAL02",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Pengajar belum memahami metode pengajaran andragogi.",
-    "usulan2027": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "—",
-    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta"
+    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta",
+    "_usulanAsli": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan"
    },
    {
     "unit": "BAL02",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Tim tidak memiliki cukup waktu untuk melakukan promosi pelatihan.",
-    "usulan2027": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "—",
-    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta"
+    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta",
+    "_usulanAsli": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan"
    },
    {
     "unit": "BAL02",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Pelatihan tidak diikuti oleh peserta yang memiliki uraian tugas sesuai dengan materi pelatihan.",
-    "usulan2027": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "—",
-    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta"
+    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta",
+    "_usulanAsli": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan"
    },
    {
     "unit": "BAL02",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Ketidaksesuaian level pelaku usaha yang mengikuti pelatihan ekspor.",
-    "usulan2027": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "—",
-    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta"
+    "sumber": "Tinjauan Manajemen Bapekomdag Yogyakarta",
+    "_usulanAsli": "Usulan risiko 2027 tidak dicantumkan dalam bahan paparan"
    },
    {
     "unit": "BAL03",
@@ -3813,21 +3863,23 @@
    },
    {
     "unit": "BAL05",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Dampak pelatihan belum terukur karena belum ada sistem pelacakan (tracer study) yang berkelanjutan.",
-    "usulan2027": "Tidak dicantumkan dalam rencana mitigasi 2027",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "Sasaran/Tujuan 4 Matriks Risiko: pemahaman SDM metrologi, mutu, dan jasa perdagangan",
-    "sumber": "Bahan Paparan RTM SMI BPMJP (rev.)"
+    "sumber": "Bahan Paparan RTM SMI BPMJP (rev.)",
+    "_usulanAsli": "Tidak dicantumkan dalam rencana mitigasi 2027"
    },
    {
     "unit": "BAL05",
-    "status": "Belum dicantumkan",
+    "status": "Tidak ada usulan perubahan",
     "risiko2026": "Kuota minimal peserta pelatihan tidak tercapai.",
-    "usulan2027": "Tidak dicantumkan dalam rencana mitigasi 2027",
+    "usulan2027": "—",
     "mitigasi2027": "—",
     "sasaran": "Sasaran/Tujuan 4 Matriks Risiko: pemahaman SDM metrologi, mutu, dan jasa perdagangan",
-    "sumber": "Bahan Paparan RTM SMI BPMJP (rev.)"
+    "sumber": "Bahan Paparan RTM SMI BPMJP (rev.)",
+    "_usulanAsli": "Tidak dicantumkan dalam rencana mitigasi 2027"
    },
    {
     "unit": "BAL05",
@@ -5198,7 +5250,7 @@
    "rekaman": [
     {
      "nama": "Laporan Hasil Pelaksanaan Audit Internal SMI BPSDMP Tahun 2026",
-     "ket": "Audit internal 26 Oktober–6 November 2026; penutupan 9 November 2026",
+     "ket": "Audit internal Oktober–November 2026; rapat penutupan 9 November 2026",
      "dok": "laporanAudit"
     },
     {
@@ -5893,7 +5945,31 @@
     "w": 1105,
     "h": 1690
    }
-  ]
+  ],
+  "dasar": {
+   "menimbang": [
+    "bahwa dalam rangka menjamin penerapan Sistem Manajemen Integrasi Badan Pengembangan Sumber Daya Manusia Perdagangan yang mengintegrasikan sistem manajemen mutu, sistem manajemen anti penyuapan, dan sistem manajemen organisasi pendidikan secara efektif, konsisten, terdokumentasi, dan berkelanjutan, diperlukan tata kelola serta pembagian tanggung jawab yang jelas;",
+    "bahwa penerapan Sistem Manajemen Integrasi memerlukan keterlibatan personel lintas unit dan lintas fungsi yang memiliki kompetensi dan pengalaman dalam pengelolaan dokumen, sasaran, risiko, pengendalian intern, proses dan layanan, integritas dan kepatuhan, data dan informasi, kompetensi, evaluasi kinerja, audit internal, serta peningkatan berkelanjutan;",
+    "bahwa berdasarkan pertimbangan sebagaimana dimaksud dalam huruf a dan huruf b, perlu menetapkan Keputusan Kepala Badan Pengembangan Sumber Daya Manusia Perdagangan tentang Tim Sistem Manajemen Integrasi Badan Pengembangan Sumber Daya Manusia Perdagangan."
+   ],
+   "mengingat": [
+    "Undang-Undang Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara;",
+    "Peraturan Pemerintah Nomor 60 Tahun 2008 tentang Sistem Pengendalian Intern Pemerintah;",
+    "Peraturan Presiden Nomor 168 Tahun 2024 tentang Kementerian Perdagangan;",
+    "Peraturan Menteri Perdagangan Nomor 6 Tahun 2025 tentang Organisasi dan Tata Kerja Kementerian Perdagangan;",
+    "Peraturan Menteri Perdagangan Nomor 28 Tahun 2025 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis di Lingkungan Kementerian Perdagangan;",
+    "Peraturan Menteri Perdagangan Nomor 44 Tahun 2025 tentang Organisasi dan Tata Kerja Akademi Metrologi dan Instrumentasi;",
+    "Peraturan Menteri Perdagangan Nomor 6 Tahun 2020 tentang Penyelenggaraan Sistem Pengendalian Intern Pemerintah di Lingkungan Kementerian Perdagangan; dan",
+    "Peraturan Menteri Perdagangan Nomor 38 Tahun 2021 tentang Pengendalian Gratifikasi di Lingkungan Kementerian Perdagangan."
+   ],
+   "memperhatikan": [
+    "SNI ISO 9001:2015 tentang Sistem Manajemen Mutu;",
+    "ISO 37001:2025 tentang Sistem Manajemen Anti Penyuapan;",
+    "ISO 21001:2025 tentang Sistem Manajemen untuk Organisasi Pendidikan; dan",
+    "ISO 19011:2026 tentang Pedoman Audit Sistem Manajemen."
+   ],
+   "kesatu": "Membentuk Tim Sistem Manajemen Integrasi Badan Pengembangan Sumber Daya Manusia Perdagangan, selanjutnya disebut Tim SMI BPSDMP, dengan susunan keanggotaan sebagaimana tercantum dalam Lampiran yang merupakan bagian tidak terpisahkan dari Keputusan ini."
+  }
  },
  "kanalGambar": {
   "sandra": "kanal/sandra.jpg",

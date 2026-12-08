@@ -8,11 +8,14 @@ Dashboard Sistem Manajemen Integrasi BPSDMP dalam bentuk **situs statis**. Tidak
 |---|---|
 | `index.html` | Halaman utama |
 | `assets/app.js` | Aplikasi dashboard |
+| `assets/smi.css` | Stylesheet hasil kompilasi Tailwind CSS 3.4.17 (tidak lagi memakai cdn.tailwindcss.com) |
+| `assets/icons.js` | Ikon Lucide yang disimpan lokal (pengganti lucide-react dari CDN) |
 | `data/*.json`, `data/data.js` | Data SMI, Panduan, dan Lampiran (`data.js` dipakai bila dibuka langsung dari komputer) |
 | `brand/`, `diagram/` | Logo dan bagan resmi |
 | `dokumen/` | Kebijakan SMI bertanda tangan, SK Kepala BPSDMP Nomor 36.1 Tahun 2026 tentang Tim SMI (PDF dan gambar halaman `dokumen/sk-tim/`) |
 | `kanal/` | Gambar profil kanal konsultasi dan pelaporan (SANDRA, UPG, Lapor Gratifikasi, WBS, SP4N-LAPOR!) |
 | `pelatihan/` | Gambar sampul lima pelatihan e-learning |
+| `tools/tailwind/` | Konfigurasi untuk menyusun ulang `assets/smi.css` bila kelas tampilan di `app.js` berubah |
 | `fonts/` | Huruf tanda tangan Great Vibes (lisensi OFL terlampir) |
 | `lampiran/` | Gambar setiap halaman Lampiran 1–14 dan PDF per lampiran, dirender dari PDF resmi Panduan SMI BPSDMP dengan watermark merah “DOKUMEN TERKENDALI” |
 | `.github/workflows/deploy.yml` | Publikasi otomatis ke GitHub Pages |
@@ -40,3 +43,12 @@ Klik dua kali `index.html`. Komputer harus terhubung ke internet karena pustaka 
 ## Memperbarui data
 
 Ubah `data/smi.json`, `data/panduan.json`, atau `data/lampiran.json`. Bila dashboard juga dibuka langsung dari komputer, perbarui `data/data.js` dengan isi yang sama.
+
+## Menyusun ulang stylesheet
+
+`assets/smi.css` disusun dari konfigurasi di `tools/tailwind/`. Bila `assets/app.js` diubah dan memakai kelas Tailwind baru, jalankan dari folder `tools/tailwind/`:
+
+```
+npx tailwindcss@3.4.17 -c tailwind.config.js -i input.css -o ../../assets/smi.css --minify
+```
+
