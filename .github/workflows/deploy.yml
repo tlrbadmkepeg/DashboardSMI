@@ -33,6 +33,10 @@ jobs:
           test -f data/smi.json && test -f data/panduan.json && test -f data/lampiran.json
           test -f brand/logo-kemendag.png
           test -f lampiran/l5/PM.SMI.L5.2026.pdf
+          test -f data/data.js
+          test -f dokumen/sk-tim-smi-bpsdmp-36.1-2026.pdf
+          test -f fonts/GreatVibes-Regular.ttf
+          test -d kanal && test -d pelatihan
           echo "Berkas lengkap."
 
       - name: Siapkan GitHub Pages

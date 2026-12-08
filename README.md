@@ -9,10 +9,18 @@ Dashboard Sistem Manajemen Integrasi BPSDMP dalam bentuk **situs statis**. Tidak
 | `index.html` | Halaman utama |
 | `assets/app.js` | Aplikasi dashboard |
 | `data/*.json`, `data/data.js` | Data SMI, Panduan, dan Lampiran (`data.js` dipakai bila dibuka langsung dari komputer) |
-| `brand/`, `diagram/`, `dokumen/` | Logo, bagan resmi, dan Kebijakan SMI bertanda tangan |
-| `lampiran/` | Gambar setiap halaman Lampiran 1–14 dan PDF per lampiran, dirender dari PDF resmi Panduan SMI BPSDMP |
+| `brand/`, `diagram/` | Logo dan bagan resmi |
+| `dokumen/` | Kebijakan SMI bertanda tangan, SK Kepala BPSDMP Nomor 36.1 Tahun 2026 tentang Tim SMI (PDF dan gambar halaman `dokumen/sk-tim/`) |
+| `kanal/` | Gambar profil kanal konsultasi dan pelaporan (SANDRA, UPG, Lapor Gratifikasi, WBS, SP4N-LAPOR!) |
+| `pelatihan/` | Gambar sampul lima pelatihan e-learning |
+| `fonts/` | Huruf tanda tangan Great Vibes (lisensi OFL terlampir) |
+| `lampiran/` | Gambar setiap halaman Lampiran 1–14 dan PDF per lampiran, dirender dari PDF resmi Panduan SMI BPSDMP dengan watermark merah “DOKUMEN TERKENDALI” |
 | `.github/workflows/deploy.yml` | Publikasi otomatis ke GitHub Pages |
 | `.nojekyll` | Mencegah GitHub memproses ulang berkas |
+
+## Memperbarui repository yang sudah berjalan
+
+Bila repository sudah berisi versi statis sebelumnya, cukup unggah **isi** paket pembaruan (`DashboardSMI-pembaruan.zip`) ke akar repository lewat *Add file → Upload files*, lalu *Commit changes*. Berkas dengan nama yang sama akan tergantikan; folder baru (`kanal/`, `pelatihan/`, `fonts/`, `dokumen/sk-tim/`) ikut ditambahkan. GitHub Actions akan memublikasikan ulang secara otomatis.
 
 ## Mengunggah ke GitHub (repository `DashboardSMI`)
 
