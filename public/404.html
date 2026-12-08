@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Portal SMI BPSDMP</title>
+    <script>
+      // Portal memakai navigasi hash (#/...). Alamat lama tanpa hash dialihkan ke halaman yang setara.
+      (function () {
+        var base = "/DashboardSMI/";
+        var p = location.pathname;
+        var rest = p.indexOf(base) === 0 ? p.slice(base.length) : p.replace(/^\//, "");
+        location.replace(base + (rest ? "#/" + rest + location.search : ""));
+      })();
+    </script>
+  </head>
+  <body>Mengalihkan ke Portal SMI BPSDMP…</body>
+</html>
