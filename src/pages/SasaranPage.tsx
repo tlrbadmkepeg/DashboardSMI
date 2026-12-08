@@ -140,18 +140,18 @@ export function SasaranPage() {
         </div>
       )}
 
-      {pemetaan && profile && (
+      {pemetaan && (
         <div className={cn("mb-5 rounded-2xl border p-4 sm:p-5", pemetaan.selisih.length ? "border-warn/25 bg-warn-soft/60" : "border-ok/20 bg-ok-soft/60")}>
           <div className="flex items-center gap-2 text-[13.5px] font-semibold text-navy">
             {pemetaan.selisih.length ? <AlertTriangle className="size-4 text-warn" /> : <CheckCircle2 className="size-4 text-ok" />}
-            {pemetaan.selisih.length ? (data?.simulasi ? `Pemetaan unit pada dokumen PM.SMI.L3-01 berbeda dari pemetaan sebelumnya pada ${pemetaan.selisih.length} sasaran — perlu konfirmasi` : `Pemetaan kontribusi_unit memerlukan sinkronisasi pada ${pemetaan.selisih.length} sasaran`) : "Pemetaan unit kerja pada kontribusi_unit sesuai ketetapan"}
+            {pemetaan.selisih.length ? `Pemetaan kontribusi_unit memerlukan sinkronisasi pada ${pemetaan.selisih.length} sasaran` : "Pemetaan unit kerja pada kontribusi_unit sesuai ketetapan"}
           </div>
           {pemetaan.selisih.length > 0 && (
             <ul className="mt-3 space-y-1.5 text-[13px] leading-6 text-navy-600">
               {pemetaan.selisih.map((x) => (
-                <li key={x.nomor}><b className="text-navy">Sasaran {x.nomor}.</b> {x.kurang.length > 0 && <>{data?.simulasi ? "Ada di pemetaan sebelumnya, tidak ada di dokumen" : "Belum dipetakan"}: {x.kurang.join(", ")}. </>}{x.lebih.length > 0 && <>{data?.simulasi ? "Ada di dokumen, tidak ada di pemetaan sebelumnya" : "Tidak seharusnya dipetakan"}: {x.lebih.join(", ")}.</>}</li>
+                <li key={x.nomor}><b className="text-navy">Sasaran {x.nomor}.</b> {x.kurang.length > 0 && <>Belum dipetakan: {x.kurang.join(", ")}. </>}{x.lebih.length > 0 && <>Tidak seharusnya dipetakan: {x.lebih.join(", ")}.</>}</li>
               ))}
-              <li className="text-[12px] text-navy-500">Portal tidak mengubah tabel. Konfirmasi pemetaan lalu ajukan perubahan melalui menu Sinkronisasi Data (administrator).</li>
+              <li className="text-[12px] text-navy-500">Portal hanya menampilkan unit sesuai isi kontribusi_unit dan tidak mengubah tabel. Mohon sinkronkan tabel setelah dikonfirmasi.</li>
             </ul>
           )}
         </div>

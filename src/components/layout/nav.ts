@@ -1,6 +1,6 @@
 import {
   Home, BookOpen, ScrollText, Network, FolderOpen, Compass, ShieldAlert, BarChart3, ClipboardCheck, CalendarDays,
-  PenSquare, ShieldCheck, RefreshCw, FolderLock, FileBarChart, Settings, type LucideIcon,
+  PenSquare, ShieldCheck, FolderLock, FileBarChart, Settings, type LucideIcon,
 } from "lucide-react";
 import type { Role } from "@/config/roles";
 
@@ -14,7 +14,7 @@ export const NAV: NavItem[] = [
   {
     label: "Kebijakan & Sasaran", short: "Kebijakan & Sasaran", path: "/kebijakan", icon: ScrollText, match: ["kebijakan", "sasaran"],
     children: [
-      { label: "Kebijakan Mutu", path: "/kebijakan", desc: "Tujuh komitmen kebijakan PM.SMI.L2" },
+      { label: "Kebijakan Mutu", path: "/kebijakan", desc: "Tujuh komitmen dan teks resmi PM.SMI.L2" },
       { label: "Sasaran Mutu", path: "/sasaran", desc: "18 sasaran, target, dan unit kontributor" },
     ],
   },
@@ -32,7 +32,7 @@ export const NAV: NavItem[] = [
     label: "Dokumen & SOP", path: "/dokumen", icon: FolderOpen, match: ["dokumen"],
     children: [
       { label: "Daftar Dokumen SMI", path: "/dokumen", desc: "Dokumen terkendali PM.SMI" },
-      { label: "Daftar SOP", path: "/dokumen/sop", desc: "Folder SOP Sekretariat SMI dan Sekretariat BPSDMP" },
+      { label: "Daftar SOP", path: "/dokumen/sop", desc: "Cari SOP per unit dan proses" },
     ],
   },
   {
@@ -47,8 +47,7 @@ export const NAV: NavItem[] = [
   {
     label: "Risiko & Peluang", short: "Risiko & Peluang", path: "/risiko", icon: ShieldAlert, match: ["risiko"],
     children: [
-      { label: "Matriks Risiko 2026", path: "/risiko", desc: "Dashboard level, peta panas, dan register" },
-      { label: "Register Risiko & Peluang", path: "/risiko/register", desc: "Risiko strategis, penyuapan, peluang (PM.SMI.L10)" },
+      { label: "Register Risiko & Peluang", path: "/risiko", desc: "Risiko strategis, penyuapan, peluang" },
       { label: "Fungsi Kepatuhan Anti Penyuapan", path: "/risiko/fkap", desc: "FKAP, benturan kepentingan, rencana 2026" },
     ],
   },
@@ -79,7 +78,6 @@ export const STAFF_NAV: StaffItem[] = [
   { label: "Kendala & Tindak Lanjut", path: "/monitoring/tindak-lanjut", icon: ClipboardCheck, roles: ["pic_unit", "verifikator", "admin"], desc: "Pantau tindak lanjut capaian" },
   { label: "Bukti Dukung", path: "/kelola/bukti", icon: FolderLock, roles: ["pic_unit", "verifikator", "admin"], desc: "Berkas privat sesuai kewenangan" },
   { label: "Laporan & Ekspor", path: "/kelola/laporan", icon: FileBarChart, roles: ["pic_unit", "verifikator", "admin"], desc: "Bahan rapat dan tinjauan" },
-  { label: "Sinkronisasi Data", path: "/kelola/sinkronisasi", icon: RefreshCw, roles: ["admin"], desc: "Dokumen vs database, usulan perubahan" },
   { label: "Administrasi Portal", path: "/kelola/admin", icon: Settings, roles: ["admin", "pic_unit", "verifikator"], desc: "Profil, skema, dan konten" },
 ];
 

@@ -1,14 +1,15 @@
-import { FileText, Target, ArrowRight } from "lucide-react";
+import { Download, FileText, Info, Target, ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
-import { OfficialDocButton } from "@/components/portal/Kebijakan";
-import { SectionHeading } from "@/components/portal/ContentState";
+import { KebijakanMeta, KomitmenGrid, OfficialDocButton, JUDUL_KEBIJAKAN } from "@/components/portal/Kebijakan";
+import { PendingContent, SectionHeading } from "@/components/portal/ContentState";
 import { PolicyFlow } from "@/components/portal/Diagrams";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePortal } from "@/hooks/usePortal";
 import { useRouter } from "@/lib/router";
-import { KONTEN_KEYS } from "@/config/schema";
+import { KONTEN_KEYS, PORTAL_TABLES } from "@/config/schema";
 import { KEBIJAKAN } from "@/content/resmi/dokumen";
+import { SumberResmi } from "@/components/portal/Resmi";
 import { fmtDate } from "@/lib/format";
 
 /** Penampil PDF bawaan peramban untuk dokumen yang telah dipublikasikan. */
@@ -31,64 +32,87 @@ export function KebijakanPage() {
   const { navigate } = useRouter();
   const k = konten(KONTEN_KEYS.kebijakan);
   const loading = content.konten.status === "loading";
-  const dariDb = k && !k.resmi;
 
   return (
     <AppShell>
-      <article className="relative overflow-hidden rounded-[28px] border border-navy/15 bg-[linear-gradient(160deg,#FFFFFF_0%,#F7FAFF_60%,#EEF4FF_100%)] shadow-[0_24px_60px_-30px_rgba(20,45,78,0.35)]">
-        <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy via-accent to-gold" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-[340px] rounded-full border-[36px] border-gold/[0.07]" />
-
-        {/* Kepala panel */}
-        <header className="relative border-b border-navy/10 px-6 pb-7 pt-9 sm:px-10 lg:px-14">
-          <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.14em] text-teal"><span className="h-[3px] w-6 rounded-full bg-gold" />Kebijakan Resmi BPSDMP</div>
-          <h1 className="mt-3 font-display text-[28px] font-extrabold uppercase leading-[1.15] tracking-[0.01em] text-navy [text-wrap:balance] sm:text-[36px]">
-            Kebijakan Sistem Manajemen <span className="text-accent">Integrasi</span> BPSDMP
-          </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-navy-600">
-            <span><b className="font-semibold text-navy">Nomor</b> {k?.kodeDokumen || KEBIJAKAN.kode}</span>
-            <span className="hidden h-4 w-px bg-navy/15 sm:block" />
-            <span><b className="font-semibold text-navy">Terbitan/Revisi</b> {k?.revisi || KEBIJAKAN.revisi}</span>
-            <span className="hidden h-4 w-px bg-navy/15 sm:block" />
-            <span><b className="font-semibold text-navy">Tanggal</b> {fmtDate(k?.tanggalBerlaku || KEBIJAKAN.tanggal)}</span>
-            <span className="hidden h-4 w-px bg-navy/15 sm:block" />
-            <span><b className="font-semibold text-navy">Status</b> {KEBIJAKAN.status}</span>
+      <div className="relative mb-12 overflow-hidden rounded-3xl bg-navy px-6 py-9 text-white shadow-lift sm:px-10 sm:py-12">
+        <div aria-hidden className="bg-grid-navy pointer-events-none absolute inset-0" />
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-32 size-[420px] rounded-full bg-accent/30 blur-3xl" />
+        <div className="relative grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-navy-900">Kebijakan Mutu</div>
+            <h1 className="mt-4 font-display text-[30px] font-extrabold uppercase leading-[1.12] tracking-[0.01em] [text-wrap:balance] sm:text-[42px]">{JUDUL_KEBIJAKAN}</h1>
+            <div className="mt-5 h-1 w-16 rounded-full bg-gold" />
+            <p className="mt-5 max-w-2xl text-[16px] leading-8 text-white/80">Kerangka penetapan sasaran mutu, sasaran anti penyuapan, dan sasaran organisasi pendidikan, serta pemantauan dan peninjauan pencapaiannya di seluruh unit kerja BPSDMP.</p>
+            <div className="mt-7 flex flex-wrap items-start gap-3">
+              <Button size="lg" variant="gold" onClick={() => document.getElementById("teks-resmi")?.scrollIntoView({ behavior: "smooth" })}><FileText /> Baca Kebijakan Lengkap</Button>
+              <OfficialDocButton url={k?.fileUrl ?? null} variant="glass" />
+              {k?.fileUrl && k.bolehUnduh && (
+                <a href={k.fileUrl} download className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/25 px-5 text-sm font-medium text-white hover:bg-white/10"><Download className="size-4" /> Unduh</a>
+              )}
+              <Button size="lg" variant="glass" onClick={() => navigate("/sasaran")}><Target /> 18 Sasaran Mutu <ArrowRight /></Button>
+            </div>
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <OfficialDocButton url={k?.fileUrl ?? null} variant="default" />
-            <Button size="lg" variant="outline" onClick={() => navigate("/sasaran")}><Target /> 18 Sasaran Mutu <ArrowRight /></Button>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur">
+            <div className="mb-4 text-[12px] font-bold uppercase tracking-[0.1em] text-gold-light">Identitas dokumen</div>
+            <KebijakanMeta dark />
+            {k?.resmi && <div className="mt-5 border-t border-white/10 pt-4 text-[12px] leading-5 text-white/55">Judul pada dokumen: “{KEBIJAKAN.judul}” · Sumber {KEBIJAKAN.kode} · Rev. {KEBIJAKAN.revisi}</div>}
           </div>
-        </header>
+        </div>
+      </div>
 
-        {/* Isi kebijakan */}
-        <div className="relative px-6 py-9 sm:px-10 lg:px-14 lg:py-11">
-          {loading ? <Skeleton className="h-64 rounded-2xl" /> : dariDb && k?.isi ? (
-            <div className="whitespace-pre-line text-[16.5px] leading-[1.9] text-navy">{k.isi}</div>
-          ) : (
-            <div className="text-navy">
-              <p className="text-[17px] leading-[1.9]">{KEBIJAKAN.pembuka}</p>
-              <ol className="mt-6 grid gap-x-10 gap-y-1 lg:grid-cols-2">
+      <section className="mb-14">
+        <SectionHeading eyebrow="Ringkasan komitmen" title="Tujuh komitmen kebijakan" description="Setiap kartu memuat judul ringkas, ikon, dan kutipan teks resmi. Pengelompokan ke pilar standar adalah penandaan portal untuk navigasi." />
+        <KomitmenGrid />
+      </section>
+
+      <section id="teks-resmi" className="mb-12 scroll-mt-40">
+        <SectionHeading eyebrow="Isi kebijakan" title="Teks resmi kebijakan" description="Dikutip utuh tanpa perubahan redaksi." />
+        {loading ? <Skeleton className="h-64 rounded-2xl" /> : k?.resmi ? (
+          <article className="relative overflow-hidden rounded-3xl border border-line bg-white px-6 py-9 shadow-card sm:px-12 sm:py-12">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-navy via-accent to-gold" />
+            <div className="mx-auto max-w-[72ch] text-navy">
+              <p className="text-[16px] leading-[1.9]">{KEBIJAKAN.pembuka}</p>
+              <ol className="mt-5 space-y-3">
                 {KEBIJAKAN.komitmen.map((t, i) => (
-                  <li key={i} className="grid grid-cols-[42px_1fr] rounded-2xl px-2 py-3 transition hover:bg-white hover:shadow-card">
-                    <span className="mt-0.5 grid size-8 place-items-center rounded-lg bg-navy font-display text-[14px] font-bold text-gold">{String.fromCharCode(97 + i)}</span>
-                    <span className="text-[16px] leading-[1.8]">{t}</span>
+                  <li key={i} className="grid grid-cols-[36px_1fr] rounded-xl px-2 py-1 text-[16px] leading-[1.85] transition hover:bg-accent-soft/50">
+                    <span className="mt-1 grid size-7 place-items-center rounded-lg bg-navy font-display text-[13px] font-bold text-gold">{String.fromCharCode(97 + i)}</span><span>{t}</span>
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 text-[17px] leading-[1.9]">{KEBIJAKAN.penutup}</p>
+              <p className="mt-6 text-[16px] leading-[1.9]">{KEBIJAKAN.penutup}</p>
               <div className="mt-10 flex justify-end">
-                <div className="rounded-2xl border border-navy/10 bg-white/80 px-6 py-5 text-[15px] leading-7">
-                  <div className="text-navy-600">{KEBIJAKAN.tempatTanggal}</div>
-                  <div className="text-navy-600">{KEBIJAKAN.penetap},</div>
-                  <div className="mt-5 font-display text-[16px] font-bold text-navy">{KEBIJAKAN.namaPenetap}</div>
+                <div className="text-left text-[14px] leading-7">
+                  <div className="text-navy-500">{KEBIJAKAN.tempatTanggal}</div>
+                  <div className="text-navy-500">{KEBIJAKAN.penetap},</div>
+                  <div className="mt-6 font-semibold">{KEBIJAKAN.namaPenetap}</div>
                 </div>
               </div>
+              <p className="mt-8 border-t border-line pt-4 text-[12px] leading-5 text-navy-400">Teks dikutip dari {KEBIJAKAN.kode} · Terbitan/Revisi {KEBIJAKAN.revisi} · {fmtDate(KEBIJAKAN.tanggal)} · {KEBIJAKAN.status}. Berkas resmi belum diunggah ke portal.</p>
             </div>
-          )}
-        </div>
-      </article>
+          </article>
+        ) : k?.isi ? (
+          <article className="rounded-2xl border border-line bg-white px-6 py-8 sm:px-10">
+            <div className="mx-auto max-w-[68ch] whitespace-pre-line text-[15.5px] leading-8 text-navy">{k.isi}</div>
+          </article>
+        ) : (
+          <PendingContent
+            title="Teks resmi kebijakan belum dimuat"
+            description="Isi lengkap ditampilkan persis sesuai dokumen PM_L2 Kebijakan Mutu setelah administrator memuatnya. Portal tidak menyusun ulang redaksi kebijakan."
+            source="PM_L2 Kebijakan Mutu.docx"
+            table={`${PORTAL_TABLES.konten} · ${KONTEN_KEYS.kebijakan}`}
+          />
+        )}
+      </section>
 
-      <section className="mt-12">
+      {k?.fileUrl && /\.pdf($|\?)/i.test(k.fileUrl) && (
+        <section className="mb-12">
+          <SectionHeading eyebrow="Dokumen" title="Penampil dokumen resmi" />
+          <PdfViewer url={k.fileUrl} title={k.judul || "Kebijakan SMI"} />
+        </section>
+      )}
+
+      <section>
         <SectionHeading eyebrow="Keterkaitan" title="Dari kebijakan ke sasaran mutu" action={<Button variant="outline" onClick={() => navigate("/sasaran")}>Lihat 18 sasaran mutu <ArrowRight /></Button>} />
         <PolicyFlow />
       </section>

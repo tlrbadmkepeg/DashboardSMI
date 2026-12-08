@@ -148,13 +148,13 @@ function UnitsResmi({ units }: { units: Unit[] }) {
 
 /** Area klik pada gambar resmi PM.SMI.L5.2026 (persen terhadap ukuran gambar). */
 const HS_TATA_KELOLA: Hotspot[] = [
-  { id: "fkap", label: "Fungsi Kepatuhan Anti Penyuapan", x: 2.9, y: 7.8, w: 26.6, h: 16.8 },
-  { id: "mp", label: "Manajemen Puncak – Kepala BPSDMP", x: 34.8, y: 7.4, w: 31.2, h: 18.6 },
-  { id: "ai", label: "Auditor Internal", x: 72.9, y: 7.8, w: 23.7, h: 15.6 },
-  { id: "tim", label: "Tim SMI BPSDMP", x: 34.1, y: 27.7, w: 31.6, h: 14.3 },
-  { id: "sekr", label: "Sekretariat Tim SMI", x: 71, y: 27.7, w: 25.6, h: 14.9 },
-  { id: "pu", label: "Unit kerja dalam penerapan SMI", x: 3.4, y: 46.9, w: 93.6, h: 29.7 },
-  { id: "pp", label: "Pemilik proses · seluruh personel", x: 20.6, y: 78.7, w: 57.6, h: 9.6 },
+  { id: "fkap", label: "Fungsi Kepatuhan Anti Penyuapan", x: 9.8, y: 9.6, w: 23.4, h: 16.6 },
+  { id: "mp", label: "Manajemen Puncak – Kepala BPSDMP", x: 37.6, y: 9.6, w: 27.6, h: 16.2 },
+  { id: "ai", label: "Auditor Internal", x: 71.2, y: 9.9, w: 20.9, h: 15.4 },
+  { id: "tim", label: "Tim SMI BPSDMP", x: 37, y: 28.9, w: 28.2, h: 13.8 },
+  { id: "sekr", label: "Sekretariat Tim SMI", x: 69.5, y: 28.9, w: 22.6, h: 14.4 },
+  { id: "pu", label: "Unit kerja dalam penerapan SMI", x: 10.2, y: 47.3, w: 81.9, h: 27.8 },
+  { id: "pp", label: "Pemilik proses · seluruh personel", x: 25.2, y: 77, w: 50.8, h: 9.4 },
 ];
 
 function TataKelola() {
@@ -207,14 +207,14 @@ function TataKelola() {
 /* ---------------- Peta proses (L6) ---------------- */
 
 const HS_PROSES: Hotspot[] = [
-  { id: "input", label: "Input", x: 1.6, y: 10, w: 11.6, h: 69 },
-  { id: "manajemen", label: "A. Proses manajemen dan pengendalian", x: 16.1, y: 10, w: 66.2, h: 18.3 },
-  { id: "utama", label: "B. Proses utama pelayanan, pendidikan, dan pembelajaran", x: 16.1, y: 29.1, w: 66.2, h: 19.4 },
-  { id: "khusus", label: "C. Proses khusus", x: 16.1, y: 49.4, w: 66.2, h: 12.3 },
-  { id: "pendukung", label: "D. Proses pendukung", x: 16.1, y: 62.6, w: 66.2, h: 18.3 },
-  { id: "output", label: "Output", x: 85.6, y: 10, w: 12.7, h: 69.8 },
-  { id: "umpan", label: "Umpan balik, evaluasi, dan peningkatan", x: 7.2, y: 82.6, w: 86, h: 4.3 },
-  { id: "fkap", label: "FKAP: fungsi pengendalian lintas proses", x: 21.8, y: 87.9, w: 53.8, h: 5.3 },
+  { id: "input", label: "Input", x: 3.9, y: 11.6, w: 12.3, h: 68.6 },
+  { id: "manajemen", label: "A. Proses manajemen dan pengendalian", x: 18.3, y: 11.6, w: 66.7, h: 16.4 },
+  { id: "utama", label: "B. Proses utama pelayanan, pendidikan, dan pembelajaran", x: 18.3, y: 30, w: 66.7, h: 18.6 },
+  { id: "khusus", label: "C. Proses khusus", x: 18.3, y: 49.8, w: 66.7, h: 12 },
+  { id: "pendukung", label: "D. Proses pendukung", x: 18.3, y: 62.8, w: 66.7, h: 17.4 },
+  { id: "output", label: "Output", x: 85.4, y: 11.6, w: 11.9, h: 68.6 },
+  { id: "umpan", label: "Umpan balik, evaluasi, dan peningkatan", x: 9, y: 80.6, w: 82, h: 5.2 },
+  { id: "fkap", label: "FKAP: fungsi pengendalian lintas proses", x: 23.5, y: 86.4, w: 53, h: 5.6 },
 ];
 
 /** Isi kotak Input dan Output sesuai gambar resmi PM.SMI.L6-2026. */

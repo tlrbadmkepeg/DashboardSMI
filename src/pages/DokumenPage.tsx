@@ -18,14 +18,13 @@ import { cn } from "@/lib/utils";
 import { DOKUMEN_RESMI, type MetaDokumen } from "@/content/resmi/dokumen";
 import { Link } from "@/lib/router";
 import { ArrowRight, FileCheck2 } from "lucide-react";
-import { SopFolders } from "@/components/portal/SopFolders";
 
 /** Halaman portal yang menampilkan isi setiap dokumen PM.SMI. */
 const HALAMAN_DOKUMEN: Record<string, string> = {
-  "PM.SMI.L1.2026": "/konteks?tab=lingkup", "PM.SMI.L2.2026": "/kebijakan", "PM.SMI.L3.2026": "/sasaran", "PM.SMI.L3-01.2026": "/monitoring", "Matriks Risiko SMI 2026": "/risiko",
+  "PM.SMI.L1.2026": "/konteks?tab=lingkup", "PM.SMI.L2.2026": "/kebijakan", "PM.SMI.L3.2026": "/sasaran",
   "PM.SMI.L4.2026": "/organisasi", "PM.SMI.L5.2026": "/organisasi/tim", "PM.SMI.L6-2026": "/organisasi/proses",
   "PM.SMI.L7.2026": "/konteks", "PM.SMI.L8.2026": "/konteks?tab=pihak", "PM.SMI.L9.2026": "/konteks?tab=kepatuhan",
-  "PM.SMI.L10.2026": "/risiko/register", "PM.SMI.L11.2026": "/risiko/fkap", "PM.SMI.L12.2026": "/organisasi/komunikasi", "PM.SMI.L14.2026": "/risiko/fkap",
+  "PM.SMI.L10.2026": "/risiko", "PM.SMI.L11.2026": "/risiko/fkap", "PM.SMI.L12.2026": "/organisasi/komunikasi", "PM.SMI.L14.2026": "/risiko/fkap",
 };
 
 function DokumenResmiList({ kategori, q }: { kategori: string; q: string }) {
@@ -37,14 +36,14 @@ function DokumenResmiList({ kategori, q }: { kategori: string; q: string }) {
     { key: "rev", header: "Terbitan/Revisi", cell: (d) => <span className="tabular-nums">{d.revisi}</span> },
     { key: "tgl", header: "Tanggal", sortValue: (d) => d.tanggal, cell: (d) => <span className="whitespace-nowrap text-navy-500">{fmtDate(d.tanggal)}</span> },
     { key: "status", header: "Status", cell: (d) => <Badge tone="ok">{d.status}</Badge> },
-    { key: "isi", header: "", cell: (d) => <span className="flex items-center gap-1">{d.kode === "PM.SMI.L2.2026" && <a href="dokumen/kebijakan-smi-pm-smi-l2-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-[12.5px] font-medium text-navy-500 hover:bg-canvas"><Download className="size-3.5" /> PDF</a>}{HALAMAN_DOKUMEN[d.kode] ? <Link to={HALAMAN_DOKUMEN[d.kode]} className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-[12.5px] font-medium text-accent hover:bg-accent-soft">Baca isi <ArrowRight className="size-3.5" /></Link> : null}</span> },
+    { key: "isi", header: "", cell: (d) => HALAMAN_DOKUMEN[d.kode] ? <Link to={HALAMAN_DOKUMEN[d.kode]} className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-[12.5px] font-medium text-accent hover:bg-accent-soft">Baca isi <ArrowRight className="size-3.5" /></Link> : null },
   ];
   return (
     <div className="space-y-3">
       <Card className="overflow-hidden">
         <DataTable rows={rows} columns={cols} rowKey={(d) => d.kode} initialSort={{ key: "kode", dir: "asc" }} pageSize={15} searchText={(d) => `${d.kode} ${d.judul} ${d.kategori}`} />
       </Card>
-      <p className="flex gap-2 text-[12.5px] leading-5 text-navy-400"><FileCheck2 className="mt-0.5 size-3.5 shrink-0" />Isi dokumen ditranskripsi ke halaman portal terkait. Berkas bertanda tangan yang tersedia di portal: PM.SMI.L2.2026 (Kebijakan SMI). Acuan seluruh dokumen: SNI ISO 9001:2015; SNI ISO 37001:2025; SNI ISO 21001:2025. PM.SMI.L13 tidak termasuk dalam berkas yang diterima.</p>
+      <p className="flex gap-2 text-[12.5px] leading-5 text-navy-400"><FileCheck2 className="mt-0.5 size-3.5 shrink-0" />Isi dokumen ditranskripsi ke halaman portal terkait. Berkas asli belum diunggah ke portal sehingga tombol lihat/unduh belum tersedia. Acuan seluruh dokumen: SNI ISO 9001:2015; SNI ISO 37001:2025; SNI ISO 21001:2025. PM.SMI.L13 tidak termasuk dalam berkas yang diterima.</p>
     </div>
   );
 }
@@ -112,7 +111,7 @@ export function DokumenPage() {
       <SectionHeading
         eyebrow="SMI Document Center"
         title={isSop ? "Daftar SOP" : "Daftar Dokumen SMI"}
-        description={isSop ? "Prosedur operasional standar BPSDMP dikelompokkan per kategori dalam folder Google Drive." : "Dokumen sistem yang telah disetujui untuk publikasi. Dokumen internal terbatas hanya dapat diakses petugas berwenang."}
+        description={isSop ? "Prosedur operasional standar yang berlaku di BPSDMP. Cari berdasarkan unit, proses bisnis, dan jenis SOP." : "Dokumen sistem yang telah disetujui untuk publikasi. Dokumen internal terbatas hanya dapat diakses petugas berwenang."}
       />
       <div className="mb-6 flex w-fit gap-1 rounded-xl border border-line bg-white p-1">
         <button onClick={() => navigate("/dokumen")} className={cn("inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-[13px] font-medium", !isSop ? "bg-navy text-white" : "text-navy-500 hover:bg-canvas")}><FolderOpen className="size-4" /> Daftar Dokumen SMI</button>
@@ -134,8 +133,7 @@ export function DokumenPage() {
         </div>
       )}
 
-      {isSop && <SopFolders />}
-      {isSop && !(content.dokumen.status === "ok" && sops.length) ? null : !isSop && pakaiResmi ? <DokumenResmiList kategori={kategori} q={q} /> : <ContentState
+      {!isSop && pakaiResmi ? <DokumenResmiList kategori={kategori} q={q} /> : <ContentState
         state={content.dokumen.status === "ok" ? { status: "ok", rows: base } : content.dokumen}
         skeleton={<Skeleton className="h-72 rounded-2xl" />}
         pending={{

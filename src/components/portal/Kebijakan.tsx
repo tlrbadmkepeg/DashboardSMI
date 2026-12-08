@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { asset } from "@/config/env";
 
 const pilarOf = (k: string) => PILAR.find((p) => p.key === k)!;
 
@@ -60,29 +59,24 @@ export function DokumenKebijakanView() {
   );
 }
 
-/** Berkas dokumen kebijakan resmi bertanda tangan (diunggah pemilik portal ke Project). */
-export const BERKAS_KEBIJAKAN = { pdf: asset("dokumen/kebijakan-smi-pm-smi-l2-2026.pdf"), gambar: asset("dokumen/kebijakan-smi-pm-smi-l2-2026.png") };
-
-/**
- * Tombol dokumen resmi: membuka penampil berkas bertanda tangan (gambar halaman dokumen)
- * dengan tautan ke PDF asli. Bila url lain disediakan basis data, url tersebut yang dibuka.
- */
+/** Tombol dokumen resmi. Membuka berkas bila sudah diunggah; bila belum, membuka tampilan transkripsi dokumen. */
 export function OfficialDocButton({ url, label = "Lihat Dokumen Resmi", variant = "outline" }: { url: string | null; label?: string; variant?: "outline" | "glass" | "default" }) {
   const [open, setOpen] = useState(false);
-  const pdf = url || BERKAS_KEBIJAKAN.pdf;
+  if (url) {
+    return (
+      <a href={url} target="_blank" rel="noopener noreferrer" className={cn(
+        "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium transition",
+        variant === "glass" ? "border border-white/25 bg-white/[0.06] text-white hover:bg-white/[0.12]" : variant === "outline" ? "border border-line bg-white text-navy hover:border-navy-300" : "bg-accent text-white hover:bg-accent-strong",
+      )}>
+        <FileText className="size-4" /> {label}
+      </a>
+    );
+  }
   return (
     <>
       <Button size="lg" variant={variant} onClick={() => setOpen(true)}><FileText /> {label}</Button>
-      <Dialog open={open} onClose={() => setOpen(false)} title="Kebijakan Sistem Manajemen Integrasi" description="Dokumen resmi PM.SMI.L2.2026 · Terbitan/Revisi 1/0 · ditandatangani Kepala BPSDMP" size="xl">
-        <div className="space-y-3">
-          <div className="max-h-[70vh] overflow-auto rounded-xl bg-canvas p-3 sm:p-5">
-            <img src={BERKAS_KEBIJAKAN.gambar} alt="Dokumen Kebijakan Sistem Manajemen Integrasi BPSDMP bertanda tangan" className="mx-auto w-full max-w-[760px] rounded-lg bg-white shadow-card" />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a href={pdf} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl bg-navy px-4 text-[13.5px] font-semibold text-white hover:bg-navy-700"><FileText className="size-4" /> Buka PDF</a>
-            <a href={pdf} download="Kebijakan-SMI-BPSDMP-PM.SMI.L2.2026.pdf" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-[13.5px] font-semibold text-navy hover:border-navy-300">Unduh PDF</a>
-          </div>
-        </div>
+      <Dialog open={open} onClose={() => setOpen(false)} title="Dokumen resmi PM.SMI.L2.2026" description="Tampilan transkripsi dokumen terkendali. Berkas asli belum diunggah ke portal." size="xl">
+        <div className="rounded-xl bg-canvas p-3 sm:p-6"><div className="rounded-lg bg-white p-4 shadow-card sm:p-8"><DokumenKebijakanView /></div></div>
       </Dialog>
     </>
   );
@@ -232,7 +226,7 @@ export function KebijakanPanel() {
                   <span className="h-[3px] w-6 rounded-full bg-gold" /> Kebijakan Resmi BPSDMP
                 </div>
                 <h2 className="mt-2 font-display text-[26px] font-extrabold uppercase leading-[1.18] tracking-[0.01em] text-navy [text-wrap:balance] sm:text-[30px]">
-                  Kebijakan Sistem Manajemen <span className="text-accent">Integrasi</span> BPSDMP
+                  Kebijakan Sistem Manajemen <span className="text-accent">Terintegrasi</span>
                 </h2>
                 <p className="mt-3 max-w-4xl text-[15.5px] leading-[1.75] text-navy-600">{PENGANTAR_KEBIJAKAN}</p>
               </div>
@@ -256,7 +250,7 @@ export function KebijakanPanel() {
 
             <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-3">
-                <Button size="lg" variant="navy" onClick={() => navigate("/kebijakan")}><BookOpenText /> Baca Selengkapnya <ArrowRight /></Button>
+                <Button size="lg" variant="navy" onClick={() => navigate("/kebijakan")}><BookOpenText /> Baca Kebijakan Lengkap <ArrowRight /></Button>
                 <OfficialDocButton url={k?.fileUrl ?? null} />
               </div>
               {meta && <div className="text-[13px] font-medium text-navy-500"><span className="mr-1.5 rounded bg-gold-soft px-1.5 py-0.5 text-[11.5px] font-bold text-gold-strong">Dokumen</span>{meta}</div>}

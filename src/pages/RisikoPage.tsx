@@ -17,7 +17,6 @@ import { FKAP_UMUM, TOPIK_INTEGRITAS, PILAR } from "@/content/portal";
 import { KONTEN_KEYS, PORTAL_TABLES } from "@/config/schema";
 import type { Konten, LoadState, Risiko } from "@/types/portal";
 import { cn } from "@/lib/utils";
-import { MatriksRisikoTab } from "./RisikoMatriksTab";
 
 const levelTone = (t: string) => (/sangat tinggi|ekstrem|tinggi/i.test(t) ? "bad" : /sedang|menengah/i.test(t) ? "warn" : /rendah/i.test(t) ? "ok" : "muted") as "bad" | "warn" | "ok" | "muted";
 const cellColor = (k: number, d: number) => { const s = k * d; return s >= 15 ? "#E5484D" : s >= 8 ? "#F5A524" : s >= 4 ? "#FDE68A" : "#BBE5CF"; };
@@ -330,19 +329,16 @@ function Fkap() {
 
 export function RisikoPage() {
   const { segments, navigate } = useRouter();
-  const tab = segments[1] === "fkap" ? "fkap" : segments[1] === "register" ? "register" : "matriks";
-  const TABS = [["matriks", "/risiko", "Matriks Risiko 2026"], ["register", "/risiko/register", "Register Risiko & Peluang"], ["fkap", "/risiko/fkap", "Fungsi Kepatuhan Anti Penyuapan"]] as const;
-  const judul = TABS.find((t) => t[0] === tab)![2];
+  const isFkap = segments[1] === "fkap";
   return (
-    <AppShell crumbs={[{ label: "Risiko & Peluang", to: "/risiko" }, { label: judul }]}>
-      <SectionHeading eyebrow="Risiko & Peluang" title={tab === "fkap" ? "Integritas dan anti penyuapan" : tab === "matriks" ? "Dashboard Matriks Risiko 2026" : "Register risiko dan peluang"} description={tab === "register" ? "Risiko strategis dan lintas SMI, risiko penyuapan, dan peluang peningkatan beserta pengendalian dan status pemantauannya (PM.SMI.L10.2026)." : undefined} />
-      <div className="mb-6 flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-line bg-white p-1">
-        {TABS.map(([id, to, l]) => (
-          <button key={id} onClick={() => navigate(to)} className={cn("rounded-lg px-3.5 py-2 text-[13px] font-medium", tab === id ? "bg-navy text-white" : "text-navy-500 hover:bg-canvas")}>{l}</button>
-        ))}
+    <AppShell crumbs={[{ label: "Risiko & Peluang", to: "/risiko" }, { label: isFkap ? "Fungsi Kepatuhan Anti Penyuapan" : "Register Risiko & Peluang" }]}>
+      <SectionHeading eyebrow="Risiko & Peluang" title={isFkap ? "Integritas dan anti penyuapan" : "Register risiko dan peluang"} description={isFkap ? undefined : "Risiko strategis dan lintas SMI, risiko penyuapan, dan peluang peningkatan beserta pengendalian dan status pemantauannya."} />
+      <div className="mb-6 flex w-fit gap-1 rounded-xl border border-line bg-white p-1">
+        <button onClick={() => navigate("/risiko")} className={cn("rounded-lg px-3.5 py-2 text-[13px] font-medium", !isFkap ? "bg-navy text-white" : "text-navy-500 hover:bg-canvas")}>Register Risiko & Peluang</button>
+        <button onClick={() => navigate("/risiko/fkap")} className={cn("rounded-lg px-3.5 py-2 text-[13px] font-medium", isFkap ? "bg-navy text-white" : "text-navy-500 hover:bg-canvas")}>Fungsi Kepatuhan Anti Penyuapan</button>
       </div>
-      {tab === "fkap" ? <Fkap /> : tab === "register" ? <Register /> : <MatriksRisikoTab />}
-      {tab === "register" && <p className="mt-6 flex gap-2 text-[12px] text-navy-400"><Info className="mt-0.5 size-3.5 shrink-0" /> Register induk ditampilkan sesuai dokumen terkendali; rincian risiko penyuapan dan register unit hanya untuk petugas berwenang.</p>}
+      {isFkap ? <Fkap /> : <Register />}
+      {!isFkap && <p className="mt-6 flex gap-2 text-[12px] text-navy-400"><Info className="mt-0.5 size-3.5 shrink-0" /> Register induk ditampilkan sesuai dokumen terkendali; rincian risiko penyuapan dan register unit hanya untuk petugas berwenang.</p>}
     </AppShell>
   );
 }

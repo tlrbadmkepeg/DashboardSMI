@@ -109,7 +109,7 @@ export function Band({ children, tone = "white", className, id }: { children: Re
   );
 }
 
-/** Label sumber untuk kartu dan grafik yang memakai nilai dokumen PM.SMI.L3-01 (belum diverifikasi sistem). */
+/** Label DATA SIMULASI untuk kartu dan grafik yang memakai data pratinjau. */
 export function SimulasiBadge({ className }: { className?: string }) {
-  return <span title="Nilai dari dokumen Pencapaian Sasaran PM.SMI.L3-01.2026; belum melalui verifikasi sistem" className={cn("inline-flex items-center rounded-md bg-teal-soft px-1.5 py-0.5 text-[10.5px] font-bold tracking-[0.06em] text-teal ring-1 ring-teal/20", className)}>SUMBER: PM.SMI.L3-01</span>;
+  return <span className={cn("inline-flex items-center rounded-md bg-gold px-1.5 py-0.5 text-[10.5px] font-bold tracking-[0.08em] text-navy-900", className)}>DATA SIMULASI</span>;
 }

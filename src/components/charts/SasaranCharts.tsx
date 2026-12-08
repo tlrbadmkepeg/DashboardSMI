@@ -23,9 +23,9 @@ function Kosong({ teks }: { teks: string }) {
  * Line chart perkembangan bulanan satu sasaran dalam satuan aslinya (persentase atau indeks),
  * dengan garis target. Tidak pernah mencampur indikator bersatuan berbeda.
  */
-export function SasaranTrendLine({ data, summary, filters, height = 280, dari = 1, sampai = 12 }: { data: Dataset; summary: SasaranSummary; filters: Filters; height?: number; dari?: number; sampai?: number }) {
+export function SasaranTrendLine({ data, summary, filters, height = 280 }: { data: Dataset; summary: SasaranSummary; filters: Filters; height?: number }) {
   const s = summary.sasaran;
-  const pts = useMemo(() => seriesForSasaran(data, s, filters).filter((p) => p.bulan >= dari && p.bulan <= sampai).map((p) => ({ ...p, label: BULAN_PENDEK[p.bulan - 1] })), [data, s, filters, dari, sampai]);
+  const pts = useMemo(() => seriesForSasaran(data, s, filters).map((p) => ({ ...p, label: BULAN_PENDEK[p.bulan - 1] })), [data, s, filters]);
   const hasAny = pts.some((p) => p.value !== null);
   const indeks = s.jenis === "indeks";
   const max = indeks ? 4 : 100;

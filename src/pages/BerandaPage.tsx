@@ -1,11 +1,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  ArrowRight, BarChart3, Building2, CheckCircle2, AlertTriangle, Target, ScrollText,
-  Network, Workflow, ShieldAlert, ClipboardCheck, Search, ListTodo, FolderOpen, Users2, Cog, Layers,
-  PackageCheck, Smile, CircleDashed, Activity,
+  ArrowRight, BarChart3, Building2, CheckCircle2, AlertTriangle, BadgeCheck, Target, ScrollText,
+  Network, Workflow, FileStack, Compass, ShieldAlert, ClipboardCheck, Search, Users2, Globe2, Building, ListTodo,
 } from "lucide-react";
-import { PdcaCycle } from "@/components/portal/PdcaCycle";
-import { HeatmapRisiko, LevelDonut, PerSasaranBars, useRingkasRisiko } from "@/components/portal/RisikoRingkas";
 import { AppShell, MoreLink } from "@/components/layout/AppShell";
 import { Band, SectionHeading, PendingContent, SimulasiBadge } from "@/components/portal/ContentState";
 import { PillarDiagram } from "@/components/portal/Diagrams";
@@ -23,32 +20,23 @@ import { PILAR, PORTAL, PESAN_AUDIT_KOSONG, STATUS_TL_AUDIT } from "@/content/po
 import { PORTAL_TABLES } from "@/config/schema";
 import { fmtDate, fmtPct, periodeLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { PELUANG } from "@/content/resmi/risiko";
-import { BULAN } from "@/lib/format";
+import { dbRows } from "@/components/portal/Resmi";
+import { ISU_EKSTERNAL, ISU_INTERNAL, PEMANGKU } from "@/content/resmi/konteks";
+import { PELUANG, RISIKO_PENYUAPAN, RISIKO_STRATEGIS } from "@/content/resmi/risiko";
 import { namaSingkat } from "@/content/resmi/pemetaan";
 import { FotoKegiatan, useKegiatan } from "./KegiatanPage";
 import { DIAGRAM, DiagramThumb } from "@/components/portal/DiagramViewer";
 
 const QUICK = [
-  { label: "Kebijakan", path: "/kebijakan", icon: ScrollText, desc: "Kebijakan SMI PM.SMI.L2", color: "#142D4E" },
+  { label: "Kebijakan SMI", path: "/kebijakan", icon: ScrollText, desc: "Tujuh komitmen dan teks resmi", color: "#142D4E" },
   { label: "Sasaran Mutu", path: "/sasaran", icon: Target, desc: "18 sasaran, target, dan unit", color: "#2563EB" },
-  { label: "Struktur Organisasi", path: "/organisasi", icon: Network, desc: "10 unit kerja dalam lingkup SMI", color: "#0F766E" },
-  { label: "Proses Bisnis", path: "/organisasi/proses", icon: Workflow, desc: "Peta proses dan interaksi", color: "#A97A20" },
-  { label: "SOP", path: "/dokumen/sop", icon: FolderOpen, desc: "14 folder SOP Sekretariat", color: "#2563EB" },
-  { label: "Matriks Risiko", path: "/risiko", icon: ShieldAlert, desc: "Level, peta panas, pengendalian", color: "#DC2626" },
-  { label: "Audit", path: "/audit", icon: ClipboardCheck, desc: "Temuan dan tindak lanjut", color: "#142D4E" },
-  { label: "Monitoring", path: "/monitoring", icon: BarChart3, desc: "Analisis capaian per bulan", color: "#0F766E" },
+  { label: "Struktur Organisasi", path: "/organisasi", icon: Network, desc: "10 unit kerja dan Tim SMI", color: "#0F766E" },
+  { label: "Proses Bisnis", path: "/organisasi/proses", icon: Workflow, desc: "Proses manajemen, utama, pendukung", color: "#D9A441" },
+  { label: "Dokumen dan SOP", path: "/dokumen", icon: FileStack, desc: "Dokumen terkendali PM.SMI", color: "#2563EB" },
+  { label: "Isu Internal dan Eksternal", path: "/konteks", icon: Compass, desc: "Konteks organisasi", color: "#0F766E" },
+  { label: "Risiko dan Peluang", path: "/risiko", icon: ShieldAlert, desc: "Register risiko dan peluang", color: "#D9A441" },
+  { label: "Audit Internal", path: "/audit", icon: ClipboardCheck, desc: "Temuan dan tindak lanjut", color: "#142D4E" },
 ];
-
-/** Alur proses mengikuti gambar resmi PM.SMI.L6-2026 (input → proses → output → umpan balik). */
-const ALUR_PROSES = [
-  { judul: "Kebutuhan Pemangku Kepentingan", isi: "Kebutuhan dan harapan pengguna layanan, peraturan, serta isu internal dan eksternal.", icon: Users2, warna: "#142D4E", to: "/konteks?tab=pihak" },
-  { judul: "Proses Manajemen", isi: "Perencanaan, kepemimpinan, pengendalian risiko, dan tinjauan manajemen.", icon: Cog, warna: "#2563EB", to: "/organisasi/proses" },
-  { judul: "Proses Utama & Pendukung", isi: "Pelayanan, pendidikan, pembelajaran, proses khusus, serta dukungan SDM, sarana, dan anggaran.", icon: Layers, warna: "#0F766E", to: "/organisasi/proses" },
-  { judul: "Hasil Layanan", isi: "Lulusan, sertifikat, layanan pengembangan kompetensi, dan informasi publik.", icon: PackageCheck, warna: "#A97A20", to: "/organisasi/proses" },
-  { judul: "Kepuasan & Peningkatan", isi: "Umpan balik, survei kepuasan, evaluasi, dan perbaikan berkelanjutan.", icon: Smile, warna: "#DC2626", to: "/monitoring" },
-];
-
 
 const TL_COLOR: Record<string, string> = {
   "Belum dimulai": "#94A3B8", "Dalam proses": "#2563EB", "Menunggu verifikasi": "#D9A441", Selesai: "#16A34A", Terlambat: "#E5484D",
@@ -81,7 +69,9 @@ export function BerandaPage() {
   const { profile } = useAuth();
   const { content } = usePortal();
   const kegiatan = useKegiatan();
-  const rr = useRingkasRisiko();
+  const isuDb = dbRows(content.isu);
+  const pihakDb = dbRows(content.pihak);
+  const risikoDb = dbRows(content.risiko);
   const periode = periodeLabel(filters.tahun, filters.bulan);
   const published = !!data && data.publikasiAktif;
   const sim = !!data?.simulasi;
@@ -95,16 +85,10 @@ export function BerandaPage() {
   const audit = content.auditRingkasan.status === "ok" ? content.auditRingkasan.rows[0] ?? null : null;
   const tlPerhatian = profile && k ? k.tindakLanjutLewat : audit?.terlambat ?? null;
   const BT = "Belum tersedia";
-  const [periodeTren, setPeriodeTren] = useState<"jul-okt" | "tahun">("jul-okt");
-  const trenDari = periodeTren === "jul-okt" ? 7 : 1;
-  const trenSampai = periodeTren === "jul-okt" ? Math.max(7, filters.bulan) : 12;
-  const auditTotal = audit ? (audit.ofi ?? 0) + (audit.minor ?? 0) + (audit.mayor ?? 0) : null;
-  const tlTotal = audit ? ["belumDimulai", "dalamProses", "menungguVerifikasi", "selesai", "terlambat"].reduce((a, key) => a + ((audit as any)[key] ?? 0), 0) : 0;
-  const tlTerbuka = audit ? (audit.belumDimulai ?? 0) + (audit.dalamProses ?? 0) + (audit.menungguVerifikasi ?? 0) + (audit.terlambat ?? 0) : null;
 
   return (
     <AppShell bare>
-      {/* A. HERO */}
+      {/* 1. HERO */}
       <section className="relative overflow-hidden border-b border-line/60 bg-[linear-gradient(125deg,#0B1C33_0%,#142D4E_45%,#1D3F86_100%)] text-white">
         <div aria-hidden className="bg-grid-navy pointer-events-none absolute inset-0" />
         <div aria-hidden className="pointer-events-none absolute -right-32 top-6 size-[440px] rounded-full bg-accent/30 blur-3xl" />
@@ -114,19 +98,13 @@ export function BerandaPage() {
             <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12px] font-bold uppercase tracking-[0.12em] text-gold-light">
               {PORTAL.tagline.map((t, i) => <span key={t} className="flex items-center gap-3">{i > 0 && <span className="size-1 rounded-full bg-gold/60" />}{t}</span>)}
             </div>
-            <h1 className="mt-4 font-display text-[32px] font-extrabold leading-[1.1] tracking-tight [text-wrap:balance] sm:text-[44px]">
-              Portal Sistem Manajemen Terintegrasi <span className="bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">BPSDMP</span>
+            <h1 className="mt-4 font-display text-[34px] font-extrabold leading-[1.08] tracking-tight [text-wrap:balance] sm:text-[46px]">
+              Portal SMI <span className="bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">BPSDMP</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[17px] font-medium leading-8 text-white/90">{PORTAL.heroSub}</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {PILAR.map((p) => (
-                <button key={p.key} onClick={() => navigate(`/tentang?bagian=${p.key}`)} title={p.ringkas} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur transition hover:bg-white/20">
-                  {p.standar} <span className="text-white/60">· {p.nama}</span>
-                </button>
-              ))}
-            </div>
+            <p className="mt-4 max-w-xl text-[17.5px] font-medium leading-8 text-white/90">{PORTAL.heroSub}</p>
+            <p className="mt-2 max-w-xl text-[15px] leading-7 text-white/70">{PORTAL.heroNarasi}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button size="lg" variant="gold" onClick={() => document.getElementById("kebijakan")?.scrollIntoView({ behavior: "smooth" })}><ScrollText /> Kebijakan SMI</Button>
+              <Button size="lg" variant="gold" onClick={() => document.getElementById("kebijakan")?.scrollIntoView({ behavior: "smooth" })}><ScrollText /> Kebijakan Mutu</Button>
               <Button size="lg" variant="glass" onClick={() => document.getElementById("capaian")?.scrollIntoView({ behavior: "smooth" })}><BarChart3 /> Progres Capaian</Button>
             </div>
           </div>
@@ -134,23 +112,34 @@ export function BerandaPage() {
         </div>
       </section>
 
-      {/* B. SIKLUS PDCA */}
+      {/* 2. TIGA PILAR */}
       <Band tone="tint" className="[&>div]:py-10 lg:[&>div]:py-12">
-        <SectionHeading eyebrow="Siklus PDCA" title="Bagaimana SMI BPSDMP bekerja" description="Arahkan kursor atau ketuk tiap tahap; setiap butir membuka halaman yang memuat informasinya." />
-        <PdcaCycle />
+        <SectionHeading eyebrow="Tiga standar, satu sistem" title="Pilar Sistem Manajemen Terintegrasi" description="Tiga standar yang saling melengkapi dalam satu kebijakan, satu set dokumen, dan satu siklus evaluasi." />
+        <div className="grid gap-4 md:grid-cols-3">
+          {PILAR.map((p) => (
+            <button key={p.key} onClick={() => navigate(`/tentang?bagian=${p.key}`)} className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 pt-7 text-left shadow-card transition hover:-translate-y-1 hover:shadow-lift">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: p.warna }} />
+              <span className="inline-flex w-fit items-center rounded-full px-2.5 py-1 text-[11.5px] font-semibold tracking-[0.04em]" style={{ background: p.soft, color: p.warna }}>{p.standar}</span>
+              <span className="mt-4 font-display text-[20px] font-bold text-navy">{p.nama}</span>
+              <span className="mt-1 text-[13.5px] font-medium" style={{ color: p.warna }}>{p.fokus}</span>
+              <span className="mt-3 flex-1 text-[14.5px] leading-7 text-navy-500">{p.ringkas}</span>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-accent">Baca selengkapnya <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" /></span>
+            </button>
+          ))}
+        </div>
       </Band>
 
-      {/* C. KEBIJAKAN — satu panel */}
+      {/* 3. KEBIJAKAN — satu panel */}
       <KebijakanPanel />
 
-      {/* D–E. RINGKASAN CAPAIAN + GRAFIK */}
+      {/* 4. RINGKASAN CAPAIAN + GRAFIK */}
       <section id="capaian" className="relative scroll-mt-32 border-b border-line/60 bg-white">
         <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-teal" />
         <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:py-14">
           <SectionHeading
             eyebrow="Ringkasan capaian SMI"
             title={<span className="inline-flex flex-wrap items-center gap-3">Progres 18 sasaran mutu {sim && <SimulasiBadge />}</span>}
-            description={sim ? `Posisi s.d. ${periode}. Angka bersumber dari dokumen pencapaian PM.SMI.L3-01.2026 dan belum melalui verifikasi sistem.` : `Hanya laporan terverifikasi yang dihitung sebagai capaian resmi. Posisi s.d. ${periode}.`}
+            description={sim ? "Angka dan grafik di bawah adalah DATA SIMULASI pratinjau, bukan capaian BPSDMP." : `Hanya laporan terverifikasi yang dihitung sebagai capaian resmi. Posisi s.d. ${periode}.`}
             action={<Button variant="navy" onClick={() => navigate("/monitoring")}>Lihat Analisis Capaian Lengkap <ArrowRight /></Button>}
           />
 
@@ -163,17 +152,18 @@ export function BerandaPage() {
           ) : model && k ? (
             <>
               <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
-                <Kpi label="Sasaran mutu" value={data?.sasaran.length ?? BT} icon={<Target />} color="#142D4E" hint="PM.SMI.L3.2026" onClick={() => navigate("/sasaran")} />
-                <Kpi label="Unit kerja" value={data?.units.length ?? BT} icon={<Building2 />} color="#0F766E" hint={k.unitMelapor ? `${k.unitMelapor} unit memiliki data capaian` : "Dalam lingkup SMI"} onClick={() => navigate("/unit")} />
-                <Kpi label="Memenuhi target" value={hasCapaian ? k.memenuhi : BT} icon={<CheckCircle2 />} color="#16A34A" progress={hasCapaian ? (k.memenuhi / relevant.length) * 100 : 0} hint={hasCapaian ? `${fmtPct(k.pctTercapai, 0)} dari sasaran terukur` : "Menunggu data capaian"} onClick={() => navigate("/sasaran?status=memenuhi")} />
-                <Kpi label="Belum memenuhi target" value={hasCapaian ? k.belum : BT} icon={<AlertTriangle />} color="#E59E1F" progress={hasCapaian ? (k.belum / relevant.length) * 100 : 0} hint="Realisasi di bawah target" onClick={() => navigate("/sasaran?status=belum")} />
-                <Kpi label="Belum dilaporkan" value={k.nodata} icon={<CircleDashed />} color="#94A3B8" progress={relevant.length ? (k.nodata / relevant.length) * 100 : 0} hint={k.tidakdiukur ? `${k.tidakdiukur} sasaran N/A (tidak ada pengukuran)` : "Belum ada angka s.d. periode ini"} onClick={() => navigate("/sasaran?status=nodata")} />
-                <Kpi label="Status tindak lanjut" value={tlPerhatian ?? (tlTerbuka ?? BT)} icon={<ListTodo />} color="#E5484D" hint={profile ? "Tindak lanjut melewati batas waktu" : audit ? "Tindak lanjut temuan audit terbuka" : "Tersedia setelah ringkasan audit dipublikasikan"} onClick={() => navigate(profile ? "/monitoring/tindak-lanjut" : "/audit/tindak-lanjut")} />
+                <Kpi label="Total sasaran mutu" value={data?.sasaran.length ?? BT} icon={<Target />} color="#142D4E" hint="PM.SMI.L3.2026" onClick={() => navigate("/sasaran")} />
+                <Kpi label="Total unit kerja" value={data?.units.length ?? BT} icon={<Building2 />} color="#0F766E" hint="Dalam lingkup SMI" onClick={() => navigate("/organisasi")} />
+                <Kpi label="Sasaran memenuhi target" value={hasCapaian ? k.memenuhi : BT} icon={<CheckCircle2 />} color="#16A34A" progress={hasCapaian ? (k.memenuhi / relevant.length) * 100 : 0} hint={hasCapaian ? `${fmtPct(k.pctTercapai, 0)} dari sasaran terukur` : "Menunggu laporan terverifikasi"} onClick={() => navigate("/sasaran?status=memenuhi")} />
+                <Kpi label="Sasaran belum memenuhi target" value={hasCapaian ? k.belum : BT} icon={<AlertTriangle />} color="#D9A441" progress={hasCapaian ? (k.belum / relevant.length) * 100 : 0} hint={hasCapaian ? `${k.nodata} sasaran belum dilaporkan` : "Menunggu laporan terverifikasi"} onClick={() => navigate("/sasaran?status=belum")} />
+                <Kpi label="Laporan terverifikasi" value={k.terverifikasi > 0 ? k.terverifikasi : BT} icon={<BadgeCheck />} color="#2563EB" hint={`Tahun ${filters.tahun} s.d. ${periode.split(" ")[0]}`} />
+                <Kpi label="Tindak lanjut memerlukan perhatian" value={tlPerhatian ?? BT} icon={<ListTodo />} color="#E5484D" hint={profile ? "Melewati batas waktu" : audit ? "Tindak lanjut temuan audit terlambat" : "Tersedia setelah ringkasan audit dipublikasikan"} onClick={() => navigate(profile ? "/monitoring/tindak-lanjut" : "/audit/tindak-lanjut")} />
               </div>
 
-              <div className="mt-6 grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
+              <div className="mt-6 grid gap-4 lg:grid-cols-12">
+                {/* A. Donut */}
                 <Card className="lg:col-span-5">
-                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Status pencapaian sasaran {sim && <SimulasiBadge />}</span>} description={`${relevant.length} sasaran · posisi ${periode}`} />
+                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Progres pencapaian sasaran mutu {sim && <SimulasiBadge />}</span>} description={`${relevant.length} sasaran · status per ${periode}`} />
                   <CardBody>
                     <AchievementDonut
                       slices={buildDonut(k.memenuhi, 0, k.belum, k.nodata)}
@@ -181,21 +171,12 @@ export function BerandaPage() {
                       centerLabel={hasCapaian ? "sasaran terukur memenuhi" : "sasaran belum dilaporkan"}
                       onSelect={(key) => navigate(`/sasaran?status=${key}`)}
                     />
-                    <p className="mt-3 text-[12.5px] leading-5 text-navy-500">Persentase dihitung dari sasaran yang telah memiliki angka capaian. Sel N/A tidak dihitung sebagai 0.</p>
+                    <p className="mt-3 text-[12.5px] leading-5 text-navy-500">Persentase dihitung dari sasaran yang telah memiliki laporan terverifikasi.</p>
                   </CardBody>
                 </Card>
+                {/* B. Tren */}
                 <Card className="lg:col-span-7">
-                  <CardHeader
-                    title={<span className="inline-flex flex-wrap items-center gap-2">Tren capaian {periodeTren === "jul-okt" ? `Juli–${BULAN[Math.max(6, filters.bulan - 1)]}` : "Januari–Desember"} {filters.tahun} {sim && <SimulasiBadge />}</span>}
-                    description="Per sasaran, dalam satuan aslinya. Garis emas menandai target."
-                    action={
-                      <div role="group" aria-label="Periode tren" className="flex rounded-lg border border-line p-0.5 text-[12.5px] font-semibold">
-                        {([["jul-okt", "Jul–Okt"], ["tahun", "Setahun"]] as const).map(([v, l]) => (
-                          <button key={v} onClick={() => setPeriodeTren(v)} aria-pressed={periodeTren === v} className={cn("rounded-md px-2.5 py-1", periodeTren === v ? "bg-navy text-white" : "text-navy-500 hover:bg-canvas")}>{l}</button>
-                        ))}
-                      </div>
-                    }
-                  />
+                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Tren capaian bulanan {sim && <SimulasiBadge />}</span>} description="Per sasaran, dalam satuan aslinya. Garis emas menandai target." />
                   <div className="flex flex-wrap gap-2 px-5 pt-3 sm:px-6">
                     <select aria-label="Sasaran untuk tren" value={selected?.sasaran.id ?? ""} onChange={(e) => { setSelId(e.target.value); setUnitTren("all"); }} className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-white px-3 text-[13.5px] font-medium text-navy focus:border-accent focus:outline-none sm:max-w-[360px]">
                       {relevant.map((s) => <option key={s.sasaran.id} value={s.sasaran.id}>Sasaran {s.sasaran.nomor} · {namaSingkat(s.sasaran)}</option>)}
@@ -205,14 +186,16 @@ export function BerandaPage() {
                       {unitsTren.map((u) => <option key={u.id} value={u.id}>{u.singkatan}</option>)}
                     </select>
                   </div>
-                  <CardBody>{selected && data ? <SasaranTrendLine data={data} summary={selected} filters={{ ...filters, unitId: unitTren }} height={270} dari={trenDari} sampai={trenSampai} /> : null}</CardBody>
+                  <CardBody>{selected && data ? <SasaranTrendLine data={data} summary={selected} filters={{ ...filters, unitId: unitTren }} height={270} /> : null}</CardBody>
                 </Card>
+                {/* C. Target vs realisasi */}
                 <Card className="lg:col-span-7">
-                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Target vs realisasi {sim && <SimulasiBadge />}</span>} description="Sasaran berbentuk persentase, diurutkan dari yang paling memerlukan perhatian. Indeks kepuasan (skala 0–4) tidak dicampur pada sumbu ini." />
+                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Target vs realisasi {sim && <SimulasiBadge />}</span>} description="Tujuh sasaran berbentuk persentase, diurutkan dari yang paling memerlukan perhatian. Indeks kepuasan (skala 4) tidak dicampur pada sumbu ini." />
                   <CardBody><SasaranTargetBars items={relevant} onSelect={(id) => navigate(`/sasaran/${id}`)} /></CardBody>
                 </Card>
+                {/* D. Unit */}
                 <Card className="lg:col-span-5">
-                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Perbandingan unit kerja {sim && <SimulasiBadge />}</span>} description="Proporsi sasaran yang ditugaskan kepada tiap unit menurut status (penyebut = sasaran yang ditugaskan)." />
+                  <CardHeader title={<span className="inline-flex flex-wrap items-center gap-2">Kinerja unit kerja {sim && <SimulasiBadge />}</span>} description="Proporsi sasaran yang ditugaskan kepada tiap unit menurut status (penyebut = sasaran yang ditugaskan)." />
                   <CardBody><UnitComparison items={model.units} onSelect={(id) => navigate(`/unit/${id}`)} /></CardBody>
                 </Card>
               </div>
@@ -229,102 +212,22 @@ export function BerandaPage() {
         </div>
       </section>
 
-      {/* F. PROSES */}
+      {/* 5. ORGANISASI DAN PROSES */}
       <Band tone="tint">
-        <SectionHeading eyebrow="Proses bisnis" title="Alur proses SMI BPSDMP" description="Ringkasan dari Peta Proses dan Interaksi Proses PM.SMI.L6-2026." action={<Button variant="navy" onClick={() => navigate("/organisasi/proses")}>Lihat Peta Proses Lengkap <ArrowRight /></Button>} />
-        <ol className="grid gap-3 md:grid-cols-5">
-          {ALUR_PROSES.map((a, i) => (
-            <li key={a.judul} className="relative">
-              <Link to={a.to} title={a.isi} className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-xl text-white" style={{ background: a.warna }}><a.icon className="size-5" /></span>
-                  <span className="font-display text-[26px] font-extrabold text-navy/10">{i + 1}</span>
-                </div>
-                <span className="mt-4 font-display text-[15.5px] font-bold leading-snug text-navy">{a.judul}</span>
-                <span className="mt-1.5 flex-1 text-[13px] leading-5 text-navy-500">{a.isi}</span>
-              </Link>
-              {i < ALUR_PROSES.length - 1 && <ArrowRight aria-hidden className="absolute -right-3 top-1/2 z-10 hidden size-5 -translate-y-1/2 rounded-full bg-white p-0.5 text-gold shadow md:block" />}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <SectionHeading eyebrow="Organisasi dan proses" title="Organisasi dan Proses Sistem Manajemen Terintegrasi" description="Bagan resmi dari dokumen PM.SMI. Buka diagram untuk memperbesar, menggeser, dan melihat rinciannya." />
+        <div className="grid gap-4 md:grid-cols-3">
           <DiagramThumb diagram={DIAGRAM.strukturOrganisasi} to="/organisasi" deskripsi="Kedudukan sepuluh unit kerja BPSDMP dalam lingkup SMI." />
           <DiagramThumb diagram={DIAGRAM.tataKelola} to="/organisasi/tim" deskripsi="Manajemen Puncak, Tim SMI, FKAP, Auditor Internal, unit kerja, dan pemilik proses." />
           <DiagramThumb diagram={DIAGRAM.petaProses} to="/organisasi/proses" deskripsi="Input, proses manajemen, utama, khusus, pendukung, output, dan umpan balik." />
         </div>
       </Band>
 
-      {/* G. RISIKO */}
-      <Band>
-        <SectionHeading eyebrow="Risiko dan peluang" title="Ringkasan Matriks Risiko SMI 2026" description={`${rr.total} risiko pada ${rr.sasaran} sasaran/tujuan dan ${PELUANG.length} peluang. Ringkasan publik; rincian register hanya untuk petugas berwenang.`} action={<Button variant="outline" onClick={() => navigate("/risiko")}>Lihat Dashboard Risiko <ArrowRight /></Button>} />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {([
-            ["Total risiko", rr.total, "#142D4E", ShieldAlert, "Matriks Risiko SMI 2026"],
-            ["Perlu perhatian", rr.perhatian, "#DC2626", AlertTriangle, "Level Tinggi dan Sangat Tinggi"],
-            ["Pengendalian ditetapkan", `${rr.berpengendalian}/${rr.total}`, "#0F766E", CheckCircle2, "Seluruh respons: pencegahan"],
-            ["Penilaian residual", rr.residual ? `${rr.residual}/${rr.total}` : BT, "#A97A20", Activity, rr.residual ? "Risiko dengan skor residual" : "Kolom residual belum diisi"],
-          ] as const).map(([l, v, c, Icon, h]) => (
-            <div key={l} className="relative overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-card">
-              <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: c }} />
-              <div className="flex items-start justify-between gap-2"><span className="text-[13.5px] font-semibold text-navy-600">{l}</span><Icon className="size-5" style={{ color: c }} /></div>
-              <div className={cn("mt-3 font-display font-bold leading-none tabular-nums text-navy", v === BT ? "text-[17px] text-navy-400" : "text-[30px]")}>{v}</div>
-              <div className="mt-2 text-[12px] text-navy-400">{h}</div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 grid gap-4 lg:grid-cols-3 [&>*]:min-w-0">
-          <Card><CardHeader title="Distribusi level risiko" description="Penilaian inheren" /><CardBody><LevelDonut height={190} /></CardBody></Card>
-          <Card><CardHeader title="Peta panas K × D" description="Jumlah risiko per sel, skala 1–5" /><CardBody><HeatmapRisiko onCell={() => navigate("/risiko")} /></CardBody></Card>
-          <Card><CardHeader title="Risiko per sasaran/tujuan" description="Warna menunjukkan level" /><CardBody><PerSasaranBars onSelect={() => navigate("/risiko")} /></CardBody></Card>
-        </div>
-      </Band>
-
-      {/* H. AUDIT */}
+      {/* 6. AKSES CEPAT */}
       <Band tone="canvas">
-        <SectionHeading eyebrow="Audit internal dan tindak lanjut" title="Kondisi audit SMI" description={audit ? `${audit.periode}${audit.statusPelaksanaan ? ` · ${audit.statusPelaksanaan}` : ""}` : PESAN_AUDIT_KOSONG} action={<Button variant="outline" onClick={() => navigate("/audit")}>Lihat Monitoring Audit Lengkap <ArrowRight /></Button>} />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
-          {([
-            ["OFI", audit?.ofi, "#2563EB"], ["Minor", audit?.minor, "#D9A441"], ["Mayor", audit?.mayor, "#E5484D"],
-            ["Temuan terbuka", tlTerbuka, "#142D4E"], ["Selesai", audit?.selesai, "#16A34A"], ["Terlambat", audit?.terlambat, "#DC2626"],
-            ["% penyelesaian", audit && tlTotal ? fmtPct(((audit.selesai ?? 0) / tlTotal) * 100, 0) : null, "#0F766E"],
-          ] as const).map(([l, v, c]) => (
-            <div key={l} className="relative overflow-hidden rounded-xl border border-line bg-white p-4 text-center shadow-card">
-              <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: c }} />
-              <div className={cn("font-display font-bold tabular-nums", v == null ? "text-[13.5px] leading-[34px] text-navy-400" : "text-[28px]")} style={v == null ? undefined : { color: c }}>{v ?? BT}</div>
-              <div className="text-[12.5px] font-semibold text-navy-600">{l}</div>
-            </div>
-          ))}
-        </div>
-        <Card className="mt-4">
-          <CardHeader title="Status tindak lanjut temuan" description={auditTotal != null ? `${auditTotal} temuan pada periode terakhir` : "Proporsi tindak lanjut menurut status"} />
-          <CardBody>
-            {(() => {
-              const vals: Record<string, number | null> = {
-                "Belum dimulai": audit?.belumDimulai ?? null, "Dalam proses": audit?.dalamProses ?? null,
-                "Menunggu verifikasi": audit?.menungguVerifikasi ?? null, Selesai: audit?.selesai ?? null, Terlambat: audit?.terlambat ?? null,
-              };
-              return (
-                <>
-                  <div className="flex h-4 overflow-hidden rounded-full bg-slate-100">
-                    {tlTotal > 0 && STATUS_TL_AUDIT.map((st) => (vals[st] ? <div key={st} title={`${st}: ${vals[st]}`} style={{ width: `${(vals[st]! / tlTotal) * 100}%`, background: TL_COLOR[st] }} /> : null))}
-                  </div>
-                  <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-navy-600">
-                    {STATUS_TL_AUDIT.map((st) => <li key={st} className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{ background: TL_COLOR[st] }} />{st}: <b className="tabular-nums text-navy">{vals[st] ?? "—"}</b></li>)}
-                  </ul>
-                  {!tlTotal && <p className="mt-3 text-[13px] text-navy-500">Data audit belum tersedia. Angka tampil setelah ringkasan audit internal disetujui untuk publikasi; portal tidak menampilkan temuan yang belum tercatat resmi.</p>}
-                </>
-              );
-            })()}
-          </CardBody>
-        </Card>
-      </Band>
-
-      {/* I. AKSES CEPAT */}
-      <Band>
         <SectionHeading eyebrow="Akses cepat" title="Informasi SMI dalam satu klik" action={<Button variant="outline" onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}><Search /> Cari dokumen</Button>} />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {QUICK.map((q) => (
-            <Link key={q.path + q.label} to={q.path} className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
+            <Link key={q.path} to={q.path} className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
               <span aria-hidden className="absolute inset-y-0 left-0 w-1 transition-all group-hover:w-1.5" style={{ background: q.color }} />
               <span className="grid size-11 place-items-center rounded-xl text-white shadow-sm" style={{ background: q.color }}><q.icon className="size-5" /></span>
               <span className="mt-4 font-display text-[16px] font-bold text-navy">{q.label}</span>
@@ -335,8 +238,81 @@ export function BerandaPage() {
         </div>
       </Band>
 
-      {/* J. KEGIATAN */}
-      <Band tone="tint">
+      {/* 6. KONTEKS ORGANISASI */}
+      <Band>
+        <SectionHeading eyebrow="Konteks organisasi" title="Isu, pihak berkepentingan, dan risiko" description="Ringkasan dari dokumen konteks, pemangku kepentingan, dan register risiko SMI." />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {([
+            ["Isu internal", isuDb ? isuDb.filter((r) => r.jenis === "internal").length : ISU_INTERNAL.length, "/konteks", Building, "#142D4E", "PM.SMI.L7.2026"],
+            ["Isu eksternal", isuDb ? isuDb.filter((r) => r.jenis === "eksternal").length : ISU_EKSTERNAL.length, "/konteks", Globe2, "#2563EB", "PM.SMI.L7.2026"],
+            ["Pihak berkepentingan", pihakDb ? pihakDb.length : PEMANGKU.length, "/konteks?tab=pihak", Users2, "#0F766E", "PM.SMI.L8.2026"],
+            ["Risiko dan peluang", risikoDb ? risikoDb.length : RISIKO_STRATEGIS.length + RISIKO_PENYUAPAN.length + PELUANG.length, "/risiko", ShieldAlert, "#D9A441", risikoDb ? "Register yang dipublikasikan" : `${RISIKO_STRATEGIS.length} risiko · ${RISIKO_PENYUAPAN.length} risiko penyuapan · ${PELUANG.length} peluang`],
+          ] as const).map(([l, n, p, Icon, c, sub]) => (
+            <Link key={l} to={p} className="group flex flex-col rounded-2xl border border-line bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
+              <div className="flex items-center justify-between">
+                <span className="grid size-10 place-items-center rounded-xl" style={{ background: `${c}14`, color: c }}><Icon className="size-5" /></span>
+                <ArrowRight className="size-4 text-navy-300 transition group-hover:translate-x-1 group-hover:text-accent" />
+              </div>
+              <span className="mt-4 font-display text-[34px] font-extrabold leading-none text-navy tabular-nums">{n}</span>
+              <span className="mt-2 text-[14.5px] font-semibold text-navy">{l}</span>
+              <span className="mt-1 text-[12px] leading-4 text-navy-400">{sub}</span>
+            </Link>
+          ))}
+        </div>
+      </Band>
+
+      {/* 7. AUDIT */}
+      <Band tone="canvas">
+        <SectionHeading eyebrow="Audit internal dan tindak lanjut" title="Kondisi audit SMI" description={audit ? `${audit.periode}${audit.statusPelaksanaan ? ` · ${audit.statusPelaksanaan}` : ""}` : PESAN_AUDIT_KOSONG} action={<Button variant="outline" onClick={() => navigate("/audit")}>Lihat Monitoring Audit Lengkap <ArrowRight /></Button>} />
+        <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr]">
+          <Card>
+            <CardHeader title="Temuan audit" description="Periode terakhir yang dipublikasikan" />
+            <CardBody>
+              <div className="grid grid-cols-3 gap-3">
+                {([["OFI", audit?.ofi, "#2563EB"], ["Minor", audit?.minor, "#D9A441"], ["Mayor", audit?.mayor, "#E5484D"]] as const).map(([l, v, c]) => (
+                  <div key={l} className="relative overflow-hidden rounded-xl border border-line p-4 text-center">
+                    <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: c }} />
+                    <div className="font-display text-[28px] font-bold tabular-nums" style={{ color: v == null ? "#8E9AAE" : c }}>{v ?? "—"}</div>
+                    <div className="text-[13px] font-semibold text-navy-600">{l}</div>
+                  </div>
+                ))}
+              </div>
+              {!audit && <p className="mt-4 text-[13px] leading-6 text-navy-500">Jumlah temuan tampil setelah ringkasan audit internal disetujui untuk publikasi. Portal tidak menampilkan angka audit yang belum tercatat resmi.</p>}
+            </CardBody>
+          </Card>
+          <Card>
+            <CardHeader title="Status tindak lanjut" description="Proporsi tindak lanjut temuan menurut status" />
+            <CardBody>
+              {(() => {
+                const vals: Record<string, number | null> = {
+                  "Belum dimulai": audit?.belumDimulai ?? null, "Dalam proses": audit?.dalamProses ?? null,
+                  "Menunggu verifikasi": audit?.menungguVerifikasi ?? null, Selesai: audit?.selesai ?? null, Terlambat: audit?.terlambat ?? null,
+                };
+                const total = Object.values(vals).reduce<number>((a, v) => a + (v ?? 0), 0);
+                return (
+                  <>
+                    <div className="flex h-4 overflow-hidden rounded-full bg-slate-100">
+                      {total > 0 && STATUS_TL_AUDIT.map((s) => (vals[s] ? <div key={s} title={`${s}: ${vals[s]}`} style={{ width: `${(vals[s]! / total) * 100}%`, background: TL_COLOR[s] }} /> : null))}
+                    </div>
+                    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {STATUS_TL_AUDIT.filter((s) => s !== "Belum dimulai").map((s) => (
+                        <li key={s} className="flex items-center justify-between rounded-xl bg-canvas px-3.5 py-2.5 text-[13.5px]">
+                          <span className="flex items-center gap-2 font-medium text-navy-600"><span className="size-2.5 rounded-full" style={{ background: TL_COLOR[s] }} />{s}</span>
+                          <span className="font-display font-bold tabular-nums text-navy">{vals[s] ?? "—"}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {!total && <p className="mt-3 text-[13px] text-navy-500">Belum ada tindak lanjut temuan yang dipublikasikan.</p>}
+                  </>
+                );
+              })()}
+            </CardBody>
+          </Card>
+        </div>
+      </Band>
+
+      {/* 8. KEGIATAN */}
+      <Band>
         <SectionHeading eyebrow="Kegiatan & informasi" title="Penerapan SMI di BPSDMP" description="Kerja sama, sosialisasi, pelatihan, audit, dan tinjauan manajemen." action={<MoreLink to="/kegiatan">Semua kegiatan</MoreLink>} />
         {kegiatan.loading ? <Skeleton className="h-60 rounded-2xl" /> : kegiatan.rows.length ? (
           <div className="grid gap-4 md:grid-cols-3">

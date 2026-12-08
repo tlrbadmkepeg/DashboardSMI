@@ -10,6 +10,7 @@ import { NAV, STAFF_NAV, activeNav } from "./nav";
 import { BrandMark } from "./BrandMark";
 import { LoginDialog } from "./LoginDialog";
 import { SearchDialog } from "./SearchDialog";
+import { previewSample } from "@/services/previewSource";
 import { PORTAL, PILAR } from "@/content/portal";
 import { cn } from "@/lib/utils";
 
@@ -25,15 +26,32 @@ function useOutside(ref: RefObject<HTMLElement>, onOut: () => void) {
 
 function PreviewBanner() {
   const { mode } = useAuth();
-  const { data } = useData();
-  if (mode !== "preview" && !data?.simulasi && !data?.sumberStatis) return null;
+  const { reload } = useData();
+  const [on, setOn] = useState(previewSample.get());
+  if (mode !== "preview") return null;
   return (
-    <div className="border-b border-teal/20 bg-teal-soft">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-[12.5px] text-navy-700 sm:px-6">
-        <FlaskConical className="size-4 shrink-0 text-teal" />
-        {mode === "preview" && <span className="font-semibold">Pratinjau tanpa koneksi Supabase.</span>}
-        {mode !== "preview" && data?.sumberStatis && <span className="font-semibold" title={data.sumberStatis}>Mode baca: basis data belum terhubung atau tidak dapat dibaca; konten berasal dari dokumen resmi.</span>}
-        <span>Capaian bersumber dari dokumen <b className="font-semibold">PM.SMI.L3-01.2026</b> (data s.d. Oktober 2026) dan belum melalui verifikasi sistem.</span>
+    <div className={cn("border-b", on ? "sim-stripes border-gold/40 bg-gold-soft" : "border-line bg-white")}>
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 text-[12.5px] sm:px-6">
+        <span className="flex items-center gap-2 text-navy-600">
+          <FlaskConical className={cn("size-4 shrink-0", on ? "text-gold-strong" : "text-navy-400")} />
+          {on ? (
+            <span><b className="mr-1.5 rounded bg-gold px-1.5 py-0.5 text-[11px] font-bold tracking-[0.08em] text-navy-900">DATA SIMULASI</b>Seluruh angka capaian di pratinjau ini fiktif dan bukan capaian BPSDMP.</span>
+          ) : (
+            <span>Pratinjau desain tanpa koneksi Supabase. Belum ada realisasi resmi, sehingga capaian tampil <b className="font-semibold">Belum dilaporkan</b>.</span>
+          )}
+        </span>
+        <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-navy-500">
+          <span>Tampilkan data simulasi</span>
+          <button
+            role="switch"
+            aria-checked={on}
+            aria-label="Tampilkan data simulasi"
+            onClick={() => { const v = !on; previewSample.set(v); setOn(v); reload(); }}
+            className={cn("relative h-5 w-9 rounded-full transition", on ? "bg-gold" : "bg-navy-300")}
+          >
+            <span className={cn("absolute top-0.5 size-4 rounded-full bg-white shadow transition-all", on ? "left-[18px]" : "left-0.5")} />
+          </button>
+        </label>
       </div>
     </div>
   );

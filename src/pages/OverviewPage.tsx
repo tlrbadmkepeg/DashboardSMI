@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  Target, Building2, CheckCircle2, AlertTriangle, Hourglass, CircleDashed, ListTodo, ArrowRight, Sparkles, Lock, Info, CalendarClock,
+  Target, Building2, CheckCircle2, AlertTriangle, Hourglass, ListTodo, ArrowRight, Sparkles, Lock, Info, CalendarClock,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { FilterBar } from "@/components/layout/FilterBar";
@@ -56,7 +56,7 @@ export function OverviewPage() {
             <h1 className="mt-3 font-display text-[30px] font-extrabold leading-tight tracking-tight sm:text-[36px]">Dashboard Capaian Sasaran Mutu</h1>
             <p className="mt-2 text-[14.5px] leading-6 text-white/75">
               {profile ? <>Tampilan petugas · <b className="font-semibold text-white">{ROLE_LABEL[profile.peran]}</b>. </> : null}
-              {sim ? "Capaian bersumber dari dokumen pencapaian PM.SMI.L3-01.2026 (s.d. Oktober 2026) dan belum melalui verifikasi sistem; pemetaan unit mengikuti dokumen tersebut." : "Capaian resmi dihitung hanya dari laporan yang telah diverifikasi, per unit yang ditugaskan dalam kontribusi_unit."}
+              Capaian resmi dihitung hanya dari laporan yang telah diverifikasi, per unit yang ditugaskan dalam kontribusi_unit.
             </p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {STANDARDS.map((s) => <span key={s} className="rounded-full bg-white/10 px-2.5 py-1 text-[11.5px] font-medium text-white/85 ring-1 ring-white/15">{s}</span>)}
@@ -109,15 +109,17 @@ export function OverviewPage() {
       </Card>
 
       {/* 1. Executive KPI */}
-      <div className={cn("mb-6 grid grid-cols-2 gap-3 sm:gap-4", profile ? "lg:grid-cols-4" : "lg:grid-cols-3 2xl:grid-cols-6")}>
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-6">
         <KpiCard label="Sasaran mutu" value={k.totalSasaran} icon={<Target />} tone="navy" hint={filters.unitId === "all" ? "PM.SMI.L3.2026" : "Ditugaskan pada unit terpilih"} onClick={() => navigate("/sasaran")} />
         <KpiCard label="Unit kerja" value={k.totalUnit} icon={<Building2 />} tone="teal" hint="Dalam cakupan tampilan" onClick={() => navigate("/unit")} />
         <KpiCard label="Sasaran memenuhi target" value={noData ? "—" : k.memenuhi} icon={<CheckCircle2 />} tone="ok" hint={noData ? "Belum dilaporkan" : `dari ${k.memenuhi + k.belum} sasaran terukur`} onClick={() => navigate("/sasaran?status=memenuhi")} />
-        <KpiCard label="Sasaran belum memenuhi target" value={noData ? "—" : k.belum} icon={<AlertTriangle />} tone="gold" hint={noData ? "Belum dilaporkan" : "Realisasi di bawah target"} onClick={() => navigate("/sasaran?status=belum")} />
-        <KpiCard label="Belum dilaporkan" value={k.nodata} icon={<CircleDashed />} tone="accent" hint={k.tidakdiukur ? `${k.tidakdiukur} sasaran N/A (tidak diukur)` : "Belum ada angka s.d. periode ini"} onClick={() => navigate("/sasaran?status=nodata")} />
-        <KpiCard label="Unit dengan laporan" value={`${k.unitMelapor}/${k.totalUnit}`} icon={<Building2 />} tone="teal" hint="Memiliki angka capaian s.d. periode ini" onClick={() => navigate("/unit")} />
-        {profile && <KpiCard label="Laporan menunggu verifikasi" value={k.menungguVerifikasi} icon={<Hourglass />} tone="accent" hint={`${k.perluPerbaikan} perlu perbaikan, ${k.draft} draf`} onClick={() => navigate("/kelola/laporan?tab=pending")} />}
-        {profile && <KpiCard label="Tindak lanjut belum selesai" value={k.tindakLanjutTerbuka} icon={<ListTodo />} tone="bad" hint={`${k.tindakLanjutLewat} lewat batas waktu`} onClick={() => navigate("/monitoring/tindak-lanjut")} />}
+        <KpiCard label="Sasaran belum memenuhi target" value={noData ? "—" : k.belum} icon={<AlertTriangle />} tone="gold" hint={noData ? "Belum dilaporkan" : `${k.nodata} sasaran belum dilaporkan`} onClick={() => navigate("/sasaran?status=belum")} />
+        {profile
+          ? <KpiCard label="Laporan menunggu verifikasi" value={k.menungguVerifikasi} icon={<Hourglass />} tone="accent" hint={`${k.perluPerbaikan} perlu perbaikan, ${k.draft} draf`} onClick={() => navigate("/kelola/laporan?tab=pending")} />
+          : <KpiCard label="Laporan menunggu verifikasi" value={<Lock className="size-7 text-navy-300" />} icon={<Hourglass />} tone="accent" hint="Hanya untuk petugas; publik hanya menerima data terverifikasi" />}
+        {profile
+          ? <KpiCard label="Tindak lanjut belum selesai" value={k.tindakLanjutTerbuka} icon={<ListTodo />} tone="bad" hint={`${k.tindakLanjutLewat} lewat batas waktu`} onClick={() => navigate("/monitoring/tindak-lanjut")} />
+          : <KpiCard label="Tindak lanjut belum selesai" value={<Lock className="size-7 text-navy-300" />} icon={<ListTodo />} tone="bad" hint="Ringkasan tindak lanjut temuan audit ada di menu Audit" onClick={() => navigate("/audit/tindak-lanjut")} />}
       </div>
 
       {/* 2 & 4. Tren sasaran terpilih + distribusi status */}

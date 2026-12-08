@@ -8,7 +8,6 @@ export const CAPAIAN_META: Record<StatusCapaian, { label: string; tone: "ok" | "
   dibawah: { label: "Belum memenuhi target", tone: "warn", color: "#E59E1F", soft: "#FDEBC8" },
   nodata: { label: "Belum dilaporkan", tone: "muted", color: "#CBD5E1", soft: "#EEF2F6" },
   na: { label: "Tidak berlaku", tone: "navy", color: "#FFFFFF", soft: "#FFFFFF" },
-  tidakdiukur: { label: "N/A (tidak ada pengukuran)", tone: "muted", color: "#94A3B8", soft: "#F1F5F9" },
 };
 
 export const LAPORAN_META: Record<StatusLaporan, { label: string; tone: "ok" | "warn" | "bad" | "muted" | "accent" }> = {
@@ -16,7 +15,6 @@ export const LAPORAN_META: Record<StatusLaporan, { label: string; tone: "ok" | "
   diajukan: { label: "Diajukan", tone: "accent" },
   perlu_perbaikan: { label: "Perlu perbaikan", tone: "warn" },
   terverifikasi: { label: "Terverifikasi", tone: "ok" },
-  dokumen: { label: "Data dokumen (belum diverifikasi sistem)", tone: "accent" },
   lainnya: { label: "Status lain", tone: "muted" },
 };
 

@@ -8,8 +8,6 @@ import { ISU_EKSTERNAL, ISU_INTERNAL, PEMANGKU, REGULASI } from "@/content/resmi
 import { PROSES_RESMI, UNIT_RESMI } from "@/content/resmi/organisasi";
 import { MATRIKS_BK, PELUANG, RISIKO_STRATEGIS } from "@/content/resmi/risiko";
 import { KEGIATAN_RESMI } from "@/content/resmi/kegiatan";
-import { MATRIKS_RISIKO_2026, isRisikoSensitif } from "@/content/resmi/matriksRisiko";
-import { KELOMPOK_SOP } from "@/content/resmi/sop";
 
 export interface SearchItem { title: string; subtitle: string; path: string; group: string; text: string }
 
@@ -30,10 +28,8 @@ export function useSearchIndex(): SearchItem[] {
     PEMANGKU.forEach((p) => items.push({ title: p.nama, subtitle: `Pemangku kepentingan · Prioritas ${p.prioritas}`, path: "/konteks?tab=pihak", group: "Konteks", text: `${p.nama} ${p.kebutuhan}` }));
     REGULASI.forEach((r) => items.push({ title: r[1], subtitle: "Persyaratan peraturan", path: "/konteks?tab=kepatuhan", group: "Kepatuhan", text: `${r[1]} ${r[3]}` }));
     PROSES_RESMI.forEach((p) => items.push({ title: `${p.kode} · ${p.nama}`, subtitle: "Peta proses SMI", path: "/organisasi/proses", group: "Proses", text: `${p.nama} ${p.tujuan} ${p.pemilik}` }));
-    RISIKO_STRATEGIS.forEach((r) => items.push({ title: `${r.kode} · ${r.area}`, subtitle: "Register risiko", path: "/risiko/register", group: "Risiko", text: `${r.area} ${r.uraian}` }));
-    MATRIKS_RISIKO_2026.filter((r) => !isRisikoSensitif(r)).forEach((r) => items.push({ title: `${r.id} · ${r.proses}`, subtitle: `Matriks Risiko 2026 · ${r.level}`, path: "/risiko", group: "Risiko", text: `${r.proses} ${r.level}` }));
-    KELOMPOK_SOP.forEach((g) => g.folder.forEach((f) => items.push({ title: `SOP ${f.huruf} · ${f.nama}`, subtitle: g.judul, path: "/dokumen/sop", group: "SOP", text: `${f.nama} ${g.judul} SOP` })));
-    PELUANG.forEach((o) => items.push({ title: `${o[0]} · ${o[1]}`, subtitle: "Peluang peningkatan", path: "/risiko/register", group: "Risiko", text: `${o[1]} ${o[2]}` }));
+    RISIKO_STRATEGIS.forEach((r) => items.push({ title: `${r.kode} · ${r.area}`, subtitle: "Register risiko", path: "/risiko", group: "Risiko", text: `${r.area} ${r.uraian}` }));
+    PELUANG.forEach((o) => items.push({ title: `${o[0]} · ${o[1]}`, subtitle: "Peluang peningkatan", path: "/risiko", group: "Risiko", text: `${o[1]} ${o[2]}` }));
     MATRIKS_BK.forEach((r) => items.push({ title: `${r[0]} · ${r[1]}`, subtitle: "Benturan kepentingan", path: "/risiko/fkap", group: "Integritas", text: `${r[1]} ${r[3]}` }));
     data?.sasaran.forEach((s) => items.push({ title: `Sasaran ${s.nomor}: ${s.nama}`, subtitle: `Target ${s.targetLabel || s.target}`, path: `/sasaran/${s.id}`, group: "Sasaran mutu", text: `${s.nomor} ${s.nama} ${s.rumus}` }));
     data?.units.forEach((u) => {

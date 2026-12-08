@@ -14,7 +14,6 @@
 import type {
   Dataset, Filters, Realisasi, Sasaran, StatusCapaian, Unit,
 } from "@/types/domain";
-import { semuaNA } from "@/services/dokumenPencapaian";
 
 /**
  * Status capaian hanya tiga: memenuhi target, belum memenuhi target, belum dilaporkan.
@@ -55,8 +54,7 @@ export const isBelum = (st: StatusCapaian) => st === "mendekati" || st === "diba
 
 /** Laporan yang dihitung sebagai capaian: hanya terverifikasi, kecuali pengguna memilih menyertakan semuanya. */
 export function countsForAchievement(r: Realisasi, includeUnverified: boolean) {
-  // "dokumen" = nilai dokumen resmi PM.SMI.L3-01; ditampilkan dengan label sumber, bukan sebagai terverifikasi.
-  if (r.status === "terverifikasi" || r.status === "dokumen") return true;
+  if (r.status === "terverifikasi") return true;
   return includeUnverified && (r.status === "diajukan" || r.status === "perlu_perbaikan" || r.status === "draft");
 }
 
@@ -78,7 +76,7 @@ export interface SasaranSummary {
   value: number | null;
   ratio: number | null;
   status: StatusCapaian;
-  aggregation: "rasio-gabungan" | "rata-rata-unit" | "tunggal" | "kosong" | "agregat-dokumen";
+  aggregation: "rasio-gabungan" | "rata-rata-unit" | "tunggal" | "kosong";
   reportsInYear: Realisasi[];
   pendingCount: number;
   verifiedCount: number;
@@ -116,8 +114,6 @@ export interface DashboardModel {
     memenuhi: number;
     belum: number;
     nodata: number;
-    tidakdiukur: number;
-    unitMelapor: number;
     pctTercapai: number | null;
     menungguVerifikasi: number;
     tindakLanjutTerbuka: number;
@@ -183,22 +179,12 @@ export function buildDashboard(data: Dataset, f: Filters): DashboardModel {
         const n = report ? nilaiRealisasi(report, s) : { value: null, derived: false };
         return {
           unit: u, sasaran: s, applicable: isApp, report, value: n.value, derived: n.derived,
-          status: !isApp ? "na" : !report && semuaNA(data.nilaiDokumen?.[`${s.id}|${u.id}`], f.bulan) ? "tidakdiukur" : statusDariNilai(n.value, s),
+          status: isApp ? statusDariNilai(n.value, s) : "na",
           ratio: rasioCapaian(n.value, s),
         };
       });
       const units = cells.filter((c) => c.applicable).map((c) => c.unit);
-      let agg = aggregate(s, cells);
-      // Nilai gabungan Badan pada dokumen dipakai bila sama atau lebih baru daripada laporan unit terakhir.
-      const ag = f.unitId === "all" ? data.agregatDokumen?.[s.id] : undefined;
-      if (ag) {
-        let bAg = 0;
-        ag.forEach((v, i) => { if (typeof v === "number" && i + 1 <= f.bulan) bAg = i + 1; });
-        const bUnit = Math.max(0, ...cells.map((c) => c.report?.bulan ?? 0));
-        if (bAg && bAg >= bUnit) agg = { value: ag[bAg - 1] as number, aggregation: "agregat-dokumen" };
-      }
-      const appCells = cells.filter((c) => c.applicable);
-      const allTidak = appCells.length > 0 && appCells.every((c) => c.status === "tidakdiukur");
+      const agg = aggregate(s, cells);
       const rep = yearReports.filter((r) => r.sasaranId === s.id);
       const latestReport = rep.slice().sort((a, b) => b.bulan - a.bulan || (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""))[0] ?? null;
       return {
@@ -208,7 +194,7 @@ export function buildDashboard(data: Dataset, f: Filters): DashboardModel {
         value: agg.value,
         aggregation: agg.aggregation,
         ratio: rasioCapaian(agg.value, s),
-        status: !units.length ? ("na" as StatusCapaian) : agg.value === null && allTidak ? ("tidakdiukur" as StatusCapaian) : statusDariNilai(agg.value, s),
+        status: units.length ? statusDariNilai(agg.value, s) : ("na" as StatusCapaian),
         reportsInYear: rep,
         pendingCount: rep.filter((r) => r.status === "diajukan").length,
         verifiedCount: rep.filter((r) => r.status === "terverifikasi").length,
@@ -275,8 +261,6 @@ export function buildDashboard(data: Dataset, f: Filters): DashboardModel {
       memenuhi,
       belum,
       nodata: relevant.filter((s) => s.status === "nodata").length,
-      tidakdiukur: relevant.filter((s) => s.status === "tidakdiukur").length,
-      unitMelapor: new Set(yearReports.filter((r) => r.bulan <= f.bulan && countsForAchievement(r, f.includeUnverified)).map((r) => r.unitId)).size,
       pctTercapai: memenuhi + belum ? (memenuhi / (memenuhi + belum)) * 100 : null,
       menungguVerifikasi: yearReports.filter((r) => r.status === "diajukan").length,
       tindakLanjutTerbuka: tlOpen.length,
@@ -335,9 +319,7 @@ export function seriesForSasaran(data: Dataset, s: Sasaran, f: Filters, unitId?:
       const n = nilaiRealisasi(r, s);
       return { applicable: true, report: r, value: n.value } as unknown as UnitCell;
     });
-    let agg = aggregate(s, cells);
-    const ag = !unitScope ? data.agregatDokumen?.[s.id]?.[bulan - 1] : undefined;
-    if (typeof ag === "number") agg = { value: ag, aggregation: "agregat-dokumen" };
+    const agg = aggregate(s, cells);
     return { bulan, value: agg.value, status: statusDariNilai(agg.value, s), laporan: reps.length };
   });
 }

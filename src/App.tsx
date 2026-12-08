@@ -32,7 +32,6 @@ import { VerifikasiPage } from "@/pages/VerifikasiPage";
 import { BuktiPage } from "@/pages/BuktiPage";
 import { LaporanPage } from "@/pages/LaporanPage";
 import { PengaturanPage } from "@/pages/PengaturanPage";
-import { SinkronisasiPage } from "@/pages/SinkronisasiPage";
 
 type Page = ComponentType;
 interface Route { match: (s: string[]) => boolean; page: Page; roles?: Role[] }
@@ -63,7 +62,6 @@ const ROUTES: Route[] = [
   { match: (s) => s[0] === "kelola" && s[1] === "bukti", page: BuktiPage, roles: STAFF },
   { match: (s) => s[0] === "kelola" && s[1] === "laporan", page: LaporanPage, roles: STAFF },
   { match: (s) => s[0] === "kelola" && s[1] === "admin", page: PengaturanPage, roles: STAFF },
-  { match: (s) => s[0] === "kelola" && s[1] === "sinkronisasi", page: SinkronisasiPage, roles: ["admin"] },
 ];
 
 function Routes() {
