@@ -12,9 +12,7 @@ Pusat informasi, dokumentasi, dan monitoring SMI (SNI ISO 9001:2015, ISO 37001:2
 
 ## Konten portal dan dokumen resmi
 
-Isi khusus BPSDMP (teks Kebijakan Mutu, ruang lingkup, struktur organisasi, SK Tim SMI, peta proses, SOP, register risiko, kegiatan, audit) **tidak ditulis di kode**. Semuanya dibaca dari tabel konten yang diusulkan di `supabase/usulan_migrasi_portal.sql`. Selama tabel belum dibuat atau kosong, halaman menampilkan status "menunggu dokumen resmi". Berkas SQL tersebut adalah usulan dan belum dijalankan.
-
-Konten tetap yang ada di `src/content/portal.ts` hanya: identitas portal, ringkasan tujuh komitmen kebijakan dari pemilik portal, redaksi pembaruan Sasaran 3 dan 4 (untuk pembandingan, bukan pengganti data), dan penjelasan umum konsep ISO.
+Konten dokumen terkendali PM.SMI (kebijakan, 18 sasaran, struktur, tata kelola, peta proses, konteks, register risiko, Matriks Risiko 2026, FKAP, folder SOP) dan pencapaian PM.SMI.L3-01.2026 s.d. Oktober 2026 dibundel di `src/content/resmi/`. Capaian dari dokumen selalu berlabel **SUMBER: PM.SMI.L3-01** dan tidak pernah berstatus terverifikasi. Bila tabel Supabase sudah berisi data 2026, basis data menjadi sumber utama.
 
 React + TypeScript + Tailwind CSS + komponen pola shadcn/ui + Lucide + Recharts + Supabase.
 
@@ -28,18 +26,42 @@ npm run dev                      # http://localhost:5173
 
 Gunakan publishable key (`sb_publishable_…`) atau anon key. Service role key dan secret key tidak boleh dimasukkan ke frontend.
 
-## Menerbitkan sebagai website mandiri
+## Deployment ke GitHub Pages (https://tlrbadmkepeg.github.io/DashboardSMI/)
+
+Situs dibangun otomatis oleh GitHub Actions (`.github/workflows/deploy.yml`) setiap kali ada perubahan di branch `main`. Jangan mengunggah folder `src` sebagai situs statis: browser tidak dapat menjalankan berkas `.tsx`.
+
+**Sekali saja — aktifkan Pages lewat Actions**
+
+1. Buka repository → **Settings → Pages**.
+2. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
+
+**Opsional — hubungkan Supabase** (tanpa ini portal tetap berjalan dalam *mode baca* dari dokumen resmi, dan login petugas belum aktif)
+
+1. **Settings → Secrets and variables → Actions → tab Variables → New repository variable**:
+   - `VITE_SUPABASE_URL` = `https://<proyek>.supabase.co`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` = publishable key (`sb_publishable_…`) atau anon key. **Jangan** isi service role / secret key.
+2. Di Supabase → **Authentication → URL Configuration**, tambahkan `https://tlrbadmkepeg.github.io/DashboardSMI/`.
+3. Jalankan ulang workflow: **Actions → Deploy Portal SMI ke GitHub Pages → Run workflow**.
+
+**Memantau hasil**: tab **Actions** menampilkan centang hijau (berhasil) atau silang merah (gagal, klik untuk melihat langkah yang gagal). Langkah "Pemeriksaan tipe TypeScript" hanya informasi dan tidak menghentikan deploy.
+
+**Catatan teknis**
+
+- `vite.config.ts` memakai `base: "/DashboardSMI/"`. Jika nama repository atau domain berubah, ganti nilai ini (atau variabel `VITE_BASE` di workflow).
+- Aset di `public/` (logo, diagram, PDF kebijakan) dipanggil lewat `asset()` di `src/config/env.ts` sehingga mengikuti `base`.
+- Navigasi memakai hash (`#/risiko`), sehingga refresh dan tautan langsung tidak menghasilkan 404. `public/404.html` mengalihkan alamat lama tanpa hash.
+- `VITE_ENABLE_DESIGN_PREVIEW` dikunci `false` di workflow: akun uji pratinjau tidak pernah aktif di website publik.
+
+## Menerbitkan di hosting lain
 
 ```bash
-npm run build                    # hasil di folder dist/
+npm install
+VITE_BASE=/ npm run build        # hasil di folder dist/
 ```
 
-Folder `dist/` adalah situs statis. Navigasi memakai hash (`#/sasaran`), sehingga tidak memerlukan aturan rewrite. Pilihan hosting:
-
-- **Vercel / Netlify / Cloudflare Pages**: hubungkan repositori, perintah build `npm run build`, folder keluaran `dist`, tambahkan variabel `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` di pengaturan proyek.
-- **Server instansi (Nginx/Apache)**: salin isi `dist/` ke direktori web.
-
-Setelah domain ditetapkan, tambahkan domain tersebut di Supabase › Authentication › URL Configuration.
+- **Vercel / Netlify / Cloudflare Pages**: perintah build `npm run build`, folder keluaran `dist`, variabel `VITE_BASE=/`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- **Server instansi (Nginx/Apache)**: salin isi `dist/` ke direktori web (set `VITE_BASE` sesuai subfolder).
+- `npm run build:check` menjalankan pemeriksaan TypeScript sebelum build.
 
 ## Langkah pertama setelah login
 
