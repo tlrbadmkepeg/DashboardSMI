@@ -1,0 +1,48 @@
+name: Publikasikan Dashboard SMI ke GitHub Pages
+
+# Dashboard ini berupa berkas statis (index.html, assets/, data/, gambar, PDF).
+# Tidak ada proses build: isi repository langsung diunggah ke GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Ambil berkas
+        uses: actions/checkout@v4
+
+      - name: Periksa berkas utama
+        run: |
+          test -f index.html
+          test -f assets/app.js
+          test -f data/smi.json && test -f data/panduan.json && test -f data/lampiran.json
+          test -f brand/logo-kemendag.png
+          test -f lampiran/l5/PM.SMI.L5.2026.pdf
+          echo "Berkas lengkap."
+
+      - name: Siapkan GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Unggah situs
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publikasikan
+        id: deployment
+        uses: actions/deploy-pages@v4

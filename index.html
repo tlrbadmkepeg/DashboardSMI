@@ -1,16 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Dashboard Monitoring Sistem Manajemen Integrasi BPSDMP Kementerian Perdagangan" />
-    <title>Portal SMI BPSDMP</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard SMI BPSDMP</title>
+<meta name="claude:search" content="Dashboard Sistem Manajemen Integrasi BPSDMP Kementerian Perdagangan: panduan SMI digital Bab I–V, lampiran, sasaran mutu dan capaian 2026, register risiko, audit internal, tinjauan manajemen, SOP sepuluh unit kerja, e-learning, dan portal auditor eksternal. Tampilan dasbor bernuansa teal dan emerald dengan menu samping, grafik, tabel yang dapat difilter, dan pencarian seluruh isi. Dikenal juga sebagai portal SMI, dashboard ISO 9001, ISO 37001, dan ISO 21001.">
+<meta name="description" content="Pusat informasi, dokumentasi, sosialisasi, pembelajaran, pemantauan, dan evaluasi Sistem Manajemen Integrasi BPSDMP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+  /* VOICE formal, rapi, seperti laporan resmi kementerian
+     IDEA buku pedoman terkendali + papan kendali mutu
+     PICTURE kartu angka besar, grafik batang/donut, kode warna status
+     COLOUR biru tua Kemendag, putih, abu-abu; hijau = selesai, merah/oranye = perhatian
+     TYPE Plus Jakarta Sans untuk judul, Inter untuk isi; LAYOUT menu samping berkelompok */
+  :root{color-scheme:light}
+  html,body{margin:0;background:#F1F5F9;color:#334155;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.font-display{font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em}
+  .tabular-nums{font-variant-numeric:tabular-nums}
+  #boot{display:flex;min-height:70vh;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#475569;font-size:15px;padding:24px;text-align:center}
+  #boot .bar{width:220px;height:6px;border-radius:9px;background:#E5EAF1;overflow:hidden}
+  #boot .bar i{display:block;height:100%;width:10%;background:#087E8B;transition:width .3s}
+  .prose-smi p{margin:.6em 0;line-height:1.7}
+  .prose-smi ul,.prose-smi ol{margin:.5em 0 .8em 1.4em;line-height:1.65}
+  .prose-smi ul{list-style:disc}.prose-smi ol{list-style:decimal}
+  .prose-smi li{margin:.2em 0}
+  mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 2px}
+  .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .recharts-wrapper *:focus{outline:none}
+  @media (max-width:767px){
+    table.smi-stack thead{display:none}
+    table.smi-stack,table.smi-stack tbody,table.smi-stack tr,table.smi-stack td{display:block;width:100%}
+    table.smi-stack tr{border-bottom:1px solid #E5EAF1;padding:6px 0}
+    table.smi-stack td{border:0!important;padding:4px 12px!important}
+    table.smi-stack td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#8A97AB;margin-bottom:1px}
+  }
+  @media print{aside,.no-print{display:none!important}main{margin:0!important}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{
+  fontFamily:{sans:["Inter","ui-sans-serif","system-ui","sans-serif"],display:["Plus Jakarta Sans","Inter","sans-serif"]},
+  colors:{
+    navy:{DEFAULT:"#115E59",950:"#0A3B38",900:"#115E59",800:"#0E4F4B",700:"#334155",600:"#475569",500:"#5B6B7F",400:"#7A889B",300:"#A3B0C0",200:"#CBD5E1",100:"#E2E8F0",50:"#F1F5F9"},
+    gold:{DEFAULT:"#D4A64A",soft:"#FBF5E6",strong:"#9A7425"},
+    ok:{DEFAULT:"#047857",soft:"#D1FAE5",mid:"#059669"},
+    warn:{DEFAULT:"#B45309",soft:"#FEF3C7",mid:"#F59E0B"},
+    bad:{DEFAULT:"#B91C1C",soft:"#FEE2E2",mid:"#DC2626"},
+    nodata:{DEFAULT:"#64748B",soft:"#F1F5F9",mid:"#CBD5E1"},
+    line:"#E2E8F0",accent:{DEFAULT:"#087E8B",soft:"#E0F4F3"},
+    teal:{DEFAULT:"#087E8B",deep:"#115E59",soft:"#E0F4F3"},emerald:{DEFAULT:"#059669",soft:"#D1FAE5"}
+  },
+  boxShadow:{card:"0 1px 2px rgba(15,60,58,.05),0 8px 22px -12px rgba(15,60,58,.16)"}
+}}};
+</script>
+</head>
+<body>
+<div id="root"><div id="boot"><img src="brand/logo-kemendag.png" alt="Kementerian Perdagangan" width="180"><div>Memuat Dashboard Sistem Manajemen Integrasi BPSDMP…</div><div class="bar"><i id="boot-bar"></i></div><div id="boot-msg" style="font-size:13px"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.13.3/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.454.0/dist/umd/lucide-react.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  if(!window.React||!window.ReactDOM||!window.Recharts){document.getElementById("boot-msg").textContent="Pustaka tampilan belum termuat. Periksa koneksi internet lalu muat ulang halaman.";window.__SMI_SKIP__=true}
+</script>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
 </html>
