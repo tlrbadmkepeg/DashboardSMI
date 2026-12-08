@@ -26,12 +26,13 @@ function useOutside(ref: RefObject<HTMLElement>, onOut: () => void) {
 function PreviewBanner() {
   const { mode } = useAuth();
   const { data } = useData();
-  if (mode !== "preview" && !data?.simulasi) return null;
+  if (mode !== "preview" && !data?.simulasi && !data?.sumberStatis) return null;
   return (
     <div className="border-b border-teal/20 bg-teal-soft">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-[12.5px] text-navy-700 sm:px-6">
         <FlaskConical className="size-4 shrink-0 text-teal" />
         {mode === "preview" && <span className="font-semibold">Pratinjau tanpa koneksi Supabase.</span>}
+        {mode !== "preview" && data?.sumberStatis && <span className="font-semibold" title={data.sumberStatis}>Mode baca: basis data belum terhubung atau tidak dapat dibaca; konten berasal dari dokumen resmi.</span>}
         <span>Capaian bersumber dari dokumen <b className="font-semibold">PM.SMI.L3-01.2026</b> (data s.d. Oktober 2026) dan belum melalui verifikasi sistem.</span>
       </div>
     </div>

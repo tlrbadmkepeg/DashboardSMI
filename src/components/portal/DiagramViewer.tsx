@@ -3,6 +3,7 @@ import { Download, FileText, Maximize2, Minimize2, Minus, MousePointerClick, Plu
 import { createPortal } from "react-dom";
 import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";
+import { asset } from "@/config/env";
 
 /** Area klik pada gambar, dalam persen terhadap lebar/tinggi gambar asli. */
 export interface Hotspot { id: string; label: string; x: number; y: number; w: number; h: number }
@@ -12,15 +13,15 @@ export interface DiagramResmi { src: string; judul: string; kode: string; namaBe
 
 export const DIAGRAM = {
   strukturOrganisasi: {
-    src: "diagram/struktur-organisasi-bpsdmp.png", judul: "Struktur Organisasi dan Unit Kerja dalam Lingkup SMI BPSDMP", kode: "PM.SMI.L4.2026",
+    src: asset("diagram/struktur-organisasi-bpsdmp.png"), judul: "Struktur Organisasi dan Unit Kerja dalam Lingkup SMI BPSDMP", kode: "PM.SMI.L4.2026",
     namaBerkas: "Struktur-Organisasi-BPSDMP-PM.SMI.L4.2026.png", alt: "Bagan struktur organisasi BPSDMP dan sepuluh unit kerja dalam lingkup SMI",
   },
   tataKelola: {
-    src: "diagram/tata-kelola-smi.png", judul: "Struktur dan Bagan Tata Kelola SMI BPSDMP", kode: "PM.SMI.L5.2026",
+    src: asset("diagram/tata-kelola-smi.png"), judul: "Struktur dan Bagan Tata Kelola SMI BPSDMP", kode: "PM.SMI.L5.2026",
     namaBerkas: "Bagan-Tata-Kelola-SMI-PM.SMI.L5.2026.png", alt: "Bagan tata kelola SMI BPSDMP: Manajemen Puncak, Tim SMI, Sekretariat Tim SMI, FKAP, Auditor Internal, unit kerja, pemilik proses",
   },
   petaProses: {
-    src: "diagram/peta-proses-smi.png", judul: "Peta Proses dan Interaksi Proses SMI BPSDMP", kode: "PM.SMI.L6-2026",
+    src: asset("diagram/peta-proses-smi.png"), judul: "Peta Proses dan Interaksi Proses SMI BPSDMP", kode: "PM.SMI.L6-2026",
     namaBerkas: "Peta-Proses-SMI-PM.SMI.L6-2026.png", alt: "Peta proses dan interaksi proses SMI BPSDMP: input, proses manajemen, utama, khusus, pendukung, output, umpan balik",
   },
 } satisfies Record<string, DiagramResmi>;

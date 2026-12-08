@@ -4,13 +4,14 @@ import { useAuth } from "@/auth/AuthProvider";
 import { loadPortalPreview, loadPortalSupabase } from "@/services/portalSource";
 import { KONTEN_KEYS } from "@/config/schema";
 import { KEBIJAKAN, RUANG_LINGKUP, teksKebijakanLengkap } from "@/content/resmi/dokumen";
+import { asset } from "@/config/env";
 
 /** Isi cadangan dari dokumen resmi PM.SMI bila baris konten_portal belum tersedia. */
 const KONTEN_RESMI: Record<string, Konten> = {
   [KONTEN_KEYS.kebijakan]: {
     kunci: KONTEN_KEYS.kebijakan, judul: KEBIJAKAN.judul, isi: teksKebijakanLengkap(), kodeDokumen: KEBIJAKAN.kode,
     revisi: KEBIJAKAN.revisi, tanggalBerlaku: KEBIJAKAN.tanggal, pejabatPenetap: `${KEBIJAKAN.penetap} (${KEBIJAKAN.namaPenetap})`,
-    fileUrl: "dokumen/kebijakan-smi-pm-smi-l2-2026.pdf", bolehUnduh: true, resmi: true,
+    fileUrl: asset("dokumen/kebijakan-smi-pm-smi-l2-2026.pdf"), bolehUnduh: true, resmi: true,
   },
   [KONTEN_KEYS.ruangLingkup]: {
     kunci: KONTEN_KEYS.ruangLingkup, judul: "Pernyataan Ruang Lingkup SMI BPSDMP", isi: RUANG_LINGKUP.pernyataan, kodeDokumen: RUANG_LINGKUP.kode,
@@ -38,8 +39,8 @@ export function PortalProvider({ children }: { children: ReactNode }) {
 
   const reload = useCallback(async () => {
     if (mode === "unconfigured") {
-      const none = { status: "unavailable", kind: "galat", reason: "Koneksi Supabase belum dikonfigurasi." } as const;
-      setContent(Object.fromEntries(Object.keys(INITIAL).map((k) => [k, none])) as any);
+      // Tanpa Supabase: halaman memakai konten dokumen resmi yang dibundel (PM.SMI.L1–L14), bukan pesan galat.
+      setContent(await loadPortalPreview(false));
       return;
     }
     setContent(mode === "preview" ? await loadPortalPreview(!!profile) : await loadPortalSupabase(!!profile));

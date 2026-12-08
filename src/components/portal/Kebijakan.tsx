@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { asset } from "@/config/env";
 
 const pilarOf = (k: string) => PILAR.find((p) => p.key === k)!;
 
@@ -60,7 +61,7 @@ export function DokumenKebijakanView() {
 }
 
 /** Berkas dokumen kebijakan resmi bertanda tangan (diunggah pemilik portal ke Project). */
-export const BERKAS_KEBIJAKAN = { pdf: "dokumen/kebijakan-smi-pm-smi-l2-2026.pdf", gambar: "dokumen/kebijakan-smi-pm-smi-l2-2026.png" };
+export const BERKAS_KEBIJAKAN = { pdf: asset("dokumen/kebijakan-smi-pm-smi-l2-2026.pdf"), gambar: asset("dokumen/kebijakan-smi-pm-smi-l2-2026.png") };
 
 /**
  * Tombol dokumen resmi: membuka penampil berkas bertanda tangan (gambar halaman dokumen)

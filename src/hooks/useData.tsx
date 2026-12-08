@@ -3,7 +3,7 @@ import type { Dataset, Filters } from "@/types/domain";
 import { useAuth } from "@/auth/AuthProvider";
 import { buildDashboard, type DashboardModel } from "@/domain/indicators";
 import { UNIT_SCOPED_ROLES, CAN_VIEW_UNVERIFIED } from "@/config/roles";
-import { PREVIEW_PERIOD } from "@/services/previewSource";
+import { PREVIEW_PERIOD, previewSource } from "@/services/previewSource";
 import { gabungPencapaianDokumen } from "@/services/dokumenPencapaian";
 
 interface DataValue {
@@ -33,13 +33,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
 
   const now = new Date();
-  const initialPeriod = mode === "preview" ? PREVIEW_PERIOD : { tahun: now.getFullYear(), bulan: now.getMonth() + 1 };
+  // Tanpa Supabase, posisi awal mengikuti dokumen pencapaian (s.d. Oktober 2026), bukan bulan berjalan.
+  const initialPeriod = mode === "supabase" ? { tahun: now.getFullYear(), bulan: now.getMonth() + 1 } : PREVIEW_PERIOD;
   const [filters, setFiltersState] = useState<Filters>(() => ({
     tahun: initialPeriod.tahun,
     bulan: initialPeriod.bulan,
     unitId: "all",
     includeUnverified: false,
-    ...(mode === "preview" ? {} : readStored()),
+    ...(mode === "supabase" ? readStored() : {}),
   }));
 
   const unitLocked = !!profile && UNIT_SCOPED_ROLES.includes(profile.peran) && !!profile.unitId;
@@ -63,7 +64,20 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     setError(null);
     try {
-      let d = await (profile ? source.loadDataset() : source.loadPublicDataset());
+      let d: Dataset;
+      if (mode === "unconfigured") {
+        // Website mandiri tanpa variabel Supabase: tampilkan definisi resmi + dokumen pencapaian (read-only).
+        d = { ...(await previewSource.loadPublicDataset()), sumberStatis: "Basis data Supabase belum dikonfigurasi pada build ini." };
+      } else {
+        try {
+          d = await (profile ? source.loadDataset() : source.loadPublicDataset());
+          if (!profile && (!d.units.length || !d.sasaran.length)) throw new Error("Tabel unit/sasaran publik kosong atau tidak dapat dibaca.");
+        } catch (e: any) {
+          if (profile || mode !== "supabase") throw e;
+          // Pengunjung: bila Supabase tidak dapat diakses, portal tetap menampilkan konten dokumen resmi.
+          d = { ...(await previewSource.loadPublicDataset()), sumberStatis: `Basis data tidak dapat dibaca (${e?.message ?? "galat koneksi"}).` };
+        }
+      }
       d = gabungPencapaianDokumen(d);
       // Dokumen pencapaian adalah dokumen terkendali yang boleh dibaca publik.
       if (d.simulasi) d = { ...d, publikasiAktif: true };
@@ -73,7 +87,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [source, profile]);
+  }, [source, profile, mode]);
 
   // Pengunjung memuat data publik; petugas memuat data internal sesuai RLS.
   useEffect(() => { if (!initializing) reload(); }, [profile?.id, profile?.peran, initializing, reload]);

@@ -53,7 +53,7 @@ export function LoginDialog() {
       {mode === "unconfigured" ? (
         <div className="flex gap-3 rounded-xl border border-warn/25 bg-warn-soft p-4 text-[13.5px] leading-6 text-navy">
           <Settings2 className="mt-1 size-4 shrink-0 text-warn" />
-          <span>Koneksi Supabase belum dikonfigurasi. Isi <code className="font-mono text-[12.5px]">VITE_SUPABASE_PUBLISHABLE_KEY</code> pada berkas <code className="font-mono text-[12.5px]">.env.local</code>.</span>
+          <span>Login petugas belum aktif pada website ini karena koneksi Supabase belum dikonfigurasi. Administrator perlu mengisi variabel <code className="font-mono text-[12.5px]">VITE_SUPABASE_URL</code> dan <code className="font-mono text-[12.5px]">VITE_SUPABASE_PUBLISHABLE_KEY</code> (GitHub → Settings → Secrets and variables → Actions → Variables) lalu menjalankan ulang deployment. Seluruh informasi publik tetap dapat dibaca tanpa login.</span>
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
