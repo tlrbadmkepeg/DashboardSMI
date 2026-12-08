@@ -1,1 +1,73 @@
+name: Deploy Portal SMI ke GitHub Pages
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instal dependensi
+        run: npm install --no-audit --no-fund
+
+      - name: Pemeriksaan tipe TypeScript (informasi, tidak memblokir deploy)
+        run: npm run typecheck
+        continue-on-error: true
+
+      - name: Build produksi
+        run: npm run build
+        env:
+          VITE_BASE: /DashboardSMI/
+          # Diisi dari Settings → Secrets and variables → Actions → Variables.
+          # Hanya publishable/anon key. JANGAN pernah memakai service role key.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # Mode pratinjau (login uji) TIDAK boleh aktif di website publik.
+          VITE_ENABLE_DESIGN_PREVIEW: "false"
+
+      - name: Periksa hasil build
+        run: |
+          test -f dist/index.html
+          test -f dist/brand/logo-kemendag.png
+          test -f dist/dokumen/kebijakan-smi-pm-smi-l2-2026.pdf
+          test -f dist/diagram/peta-proses-smi.png
+          grep -q '/DashboardSMI/assets/' dist/index.html
+          ls -la dist dist/assets
+
+      - name: Siapkan artefak Pages
+        uses: actions/configure-pages@v5
+
+      - name: Unggah folder dist
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
