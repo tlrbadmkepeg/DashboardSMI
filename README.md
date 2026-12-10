@@ -51,3 +51,11 @@ Ubah `data/smi.json`, `data/panduan.json`, atau `data/lampiran.json`. Bila dashb
 npx tailwindcss@3.4.17 -c tailwind.config.js -i input.css -o ../../assets/smi.css --minify
 ```
 
+## Halaman login
+
+Dashboard menampilkan halaman login sebelum isi dibuka (username dan password ditetapkan BPSDMP). Kode hanya menyimpan nilai hash SHA-256 kredensial, bukan password-nya. Sesi berakhir saat tombol **Keluar** ditekan atau tab browser ditutup.
+
+Login ini adalah login tampilan di browser. GitHub Pages tidak menyediakan pemeriksaan di server, sehingga berkas data dan dokumen tetap dapat diakses melalui alamat berkasnya secara langsung. Untuk perlindungan penuh, dashboard perlu dipindahkan ke layanan hosting yang mendukung pemeriksaan login di server dan repository dijadikan privat.
+
+Untuk mengganti kredensial, hitung hash baru dari teks `smi-bpsdmp|USERNAME|PASSWORD`, misalnya `printf 'smi-bpsdmp|USERNAME|PASSWORD' | sha256sum`, lalu ganti nilai `SMI_LOGIN_HASH` di `assets/app.js`.
+

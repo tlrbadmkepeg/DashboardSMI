@@ -1,0 +1,20 @@
+DAFTAR BERKAS PAKET DashboardSMI-Login
+Acuan: repository tlrbadmkepeg/DashboardSMI commit ab34c56 "Pembaharuan SMI" (8 Desember 2026, 16.20)
+
+Cara memakai (GitHub Desktop):
+1. Ekstrak ZIP ini, salin isinya ke folder repository DashboardSMI, timpa berkas yang sama.
+2. Commit to main, lalu Push origin. Tunggu GitHub Actions selesai, lalu muat ulang halaman dengan Ctrl+F5.
+
+A. BERKAS YANG DITIMPA
+   - README.md
+   - assets/app.js
+   - assets/icons.js
+   - assets/smi.css
+
+B. BERKAS BARU
+   Tidak ada.
+
+C. BERKAS YANG DAPAT DIHAPUS
+   - fonts/GreatVibes-Regular.ttf
+   - fonts/OFL-GreatVibes.txt
+   Alasan: huruf tulisan tangan tidak lagi dipakai (sudah disampaikan pada paket sebelumnya). Bila tidak dihapus, dashboard tetap berjalan normal.
